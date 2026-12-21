@@ -507,6 +507,49 @@ body.cineon .top{z-index:62}
 @media (prefers-reduced-motion:reduce){.gland,.galaxy .arm,.rift{animation:none}.gred{animation-duration:.01s;animation-delay:0s}}
 
 .cy{display:none}
+
+/* --- 封面 --- */
+.cover{position:relative;min-height:100dvh;overflow:hidden;background:#0d0f14;color:#fff;display:grid;place-items:center}
+.cv-bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.55;animation:cvf 14s ease-in-out infinite alternate}
+.cv-bg .b{background:#1f4fd1;left:-25vmax;top:-30vmax}
+.cv-bg .g{background:#1a9c4a;right:-25vmax;bottom:-35vmax;animation-delay:-5s}
+.cv-bg .o{background:#f0870a;left:30%;top:30%;width:40vmax;height:40vmax;opacity:.45;animation-delay:-9s}
+@keyframes cvf{to{transform:translate(6vmax,4vmax) scale(1.1)}}
+.cv-in{position:relative;z-index:1;width:min(1180px,94vw);display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:40px 0}
+.cv-tag{display:inline-block;background:#e01b2b;color:#fff;font-weight:900;padding:4px 12px;border-radius:3px;letter-spacing:2px;font-size:14px;transform:rotate(-2deg)}
+.cover h1{margin:14px 0 10px;font-size:clamp(46px,8vw,104px);line-height:1.02;font-weight:900;letter-spacing:2px;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(240,135,10,.35);animation:cvt .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes cvt{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.cv-sub{font-size:clamp(17px,2vw,22px);line-height:1.6;opacity:.92;margin:0 0 16px}
+.cv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.cv-chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:700}
+.cv-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.cv-go{min-height:64px;padding:10px 40px;border:0;border-radius:12px;background:#f0870a;color:#111;font-size:24px;font-weight:900;box-shadow:0 8px 0 #9a5200,0 12px 30px rgba(240,135,10,.4);cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:transform .1s}
+.cv-go small{font-size:13px;font-weight:700;opacity:.75}
+.cv-go:hover{transform:translateY(-2px)}.cv-go:active{transform:translateY(4px);box-shadow:0 4px 0 #9a5200}
+.cv-new{min-height:64px;padding:10px 26px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.cv-got{margin-top:18px;font-size:14px;font-weight:700;opacity:.75}
+.cv-dis{margin-top:6px;font-size:12px;opacity:.55}
+.cv-map{position:relative;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));animation:cvm 6s ease-in-out infinite alternate}
+.cv-map svg{width:100%;height:auto;max-height:78vh;display:block}
+.cv-map .frame,.cv-map .fl{display:none}
+@keyframes cvm{to{transform:translateY(-12px) rotate(1deg)}}
+.cv-stamp{position:absolute;right:4%;top:6%;border:5px solid #e01b2b;color:#e01b2b;font-weight:900;font-size:clamp(28px,4vw,46px);padding:2px 14px;border-radius:8px;transform:rotate(12deg);background:rgba(255,255,255,.85);letter-spacing:6px}
+@media(max-width:820px){.cv-in{grid-template-columns:1fr}.cv-map{order:-1;width:min(56vw,280px);justify-self:center}.cv-go{width:100%}.cv-new{width:100%}}
+@media (prefers-reduced-motion:reduce){.cv-bg i,.cv-map,.cover h1{animation:none}}
+/* --- 暫停 --- */
+.pzb{position:fixed;top:10px;right:10px;z-index:70;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(20,20,24,.85);color:#fff;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pzb:hover{background:#000}
+body.haspz .top .in{padding-right:60px}
+body.cineon .pzb{display:none}
+.pz{position:fixed;inset:0;z-index:80;background:rgba(6,7,10,.72);display:grid;place-items:center;padding:16px;animation:pzin .15s ease-out}
+@keyframes pzin{from{opacity:0}}
+.pzc{width:min(420px,100%);background:#fff;color:#141414;border-radius:14px;padding:24px;display:grid;gap:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pzc h2{margin:0;font-size:24px;font-weight:900}
+.pzc p{margin:0 0 6px;line-height:1.6}.pzc small{opacity:.6}
+.pz-b{min-height:50px;border-radius:10px;border:1.5px solid #d6d3cc;background:#f4f2ed;font-size:16px;font-weight:800;cursor:pointer;color:#141414}
+.pz-b:hover{background:#ebe8e1}
+.pz-b.go{background:#141414;color:#fff;border-color:#141414}
+.pz-b.danger{background:#e01b2b;color:#fff;border-color:#e01b2b}
 @media(max-width:1180px){.pl{width:236px}.pr{width:370px}.mapw{left:256px;right:390px}.src{right:396px}}
 @media(max-width:900px){
   .stage{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;padding-bottom:0}
@@ -1165,7 +1208,7 @@ function chartSVG(el){
 const legend=()=>`<div class="legend"><span style="--c:${G.party.color}">${esc(PN())}</span><span style="--c:${OPP.blue.c}">${OPP.blue.n}</span><span style="--c:${OPP.green.c}">${OPP.green.n}</span></div>`;
 
 /* ---------- render ---------- */
-function render(){setColor();if(G.phase!=='end'&&G.phase!=='end2')bgmStop();if(G.phase==='setup')return renderSetup();if(G.phase==='end')return renderEnd();if(G.phase==='rule')return renderRule();if(G.phase==='end2')return renderEnd2();renderGame();if(G.phase==='play'&&!G.res){const it=G.queue[0];if(it&&SP.includes(it.id))special(it)}}
+function render(){setColor();if(G.phase!=='end'&&G.phase!=='end2')bgmStop();queueMicrotask(pzMount);if(COVER)return renderCover();if(G.phase==='setup')return renderSetup();if(G.phase==='end')return renderEnd();if(G.phase==='rule')return renderRule();if(G.phase==='end2')return renderEnd2();renderGame();if(G.phase==='play'&&!G.res){const it=G.queue[0];if(it&&SP.includes(it.id))special(it)}}
 function renderSetup(){
   const p=G.party,sv=loadSave();
   $('#app').innerHTML=`
@@ -1990,7 +2033,7 @@ function warEnd(r){
   save();showWar();
 }
 function showWar(){
-  const R=G.R,W=R.war;if(!W)return;
+  const R=G.R,W=R&&R.war;if(!W)return;
   const N=NAT[W.k],{A,B}=warSides(W),f=$('#flash'),p=G.party;f.onclick=null;
   const chips=a=>a.map(j=>`<span class="wch">${NAT[j].n}</span>`).join('')||'<span class="wch none">無</span>';
   let btns='';
@@ -2343,9 +2386,65 @@ function renderEnd2(){
   if(G.showP){G.showP=0;save();showPaper(cfg)}
 }
 
+/* ---------- 封面與暫停選單 ---------- */
+let COVER=true;
+function inProgress(g){return g&&g.phase&&g.phase!=='setup'}
+function renderCover(){
+  let e1=[],e2=[];try{e1=JSON.parse(localStorage.getItem('tw3p-ends')||'[]');e2=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]')}catch(_){}
+  const tot=Object.keys(ENDS).length+Object.keys(ENDS2).length,prog=inProgress(G);
+  const where=G.phase==='play'?`選舉篇・${ds(G.t)}`:G.phase==='rule'?`治國篇・${half(G.R.t)}`:G.phase==='end'||G.phase==='end2'?'結局畫面':'';
+  let map='';try{map=mapSVG({})}catch(_){}
+  $('#app').innerHTML=`<div class="cover">
+    <div class="cv-bg" aria-hidden="true"><i class="b"></i><i class="g"></i><i class="o"></i></div>
+    <div class="cv-in">
+      <div class="cv-txt">
+        <div class="cv-tag">號外・2028 → 2032 → ？？？</div>
+        <h1>台灣政黨<br>選舉模擬器</h1>
+        <p class="cv-sub">藍綠之外，換你組黨。<br>從地方選舉打到總統府，從台灣打到……銀河？</p>
+        <div class="cv-chips"><span>🗳 選舉篇・24 道抉擇</span><span>🏛 治國篇・國力與戰爭</span><span>📰 ${tot} 種結局</span></div>
+        <div class="cv-btns">
+          ${prog?`<button class="cv-go" id="cvc">繼續遊戲<small>${esc(G.party.name)}・${esc(where)}</small></button><button class="cv-new" id="cvs">開始新遊戲</button>`
+                :`<button class="cv-go" id="cvs">開始遊戲</button>`}
+        </div>
+        <div class="cv-got">結局收集 ${e1.length+e2.length} / ${tot}</div>
+        <p class="cv-dis">本作為政治諷刺遊戲：政黨為虛構，人物名稱為諧音惡搞，情節純屬虛構。</p>
+      </div>
+      <div class="cv-map" aria-hidden="true">${map}<div class="cv-stamp">號外</div></div>
+    </div>
+  </div>`;
+  if($('#cvc'))$('#cvc').onclick=resumeGame;
+  $('#cvs').onclick=()=>prog?pzConfirm('開始新遊戲？','目前這局的進度會消失。政黨名稱、顏色和黨徽會保留。','開始新遊戲',()=>restartGame()):(COVER=false,render(),scrollTo(0,0));
+}
+function resumeGame(){COVER=false;pzClose();render();scrollTo(0,0);if(G.phase==='play'&&!G.res)run();if(G.phase==='rule'&&G.R&&!G.R.res&&!G.R.war)rRun();if(G.phase==='rule'&&G.R&&G.R.war)showWar()}
+function stopAll(){const f=$('#flash');f.hidden=true;f.innerHTML='';try{closeM()}catch(_){}document.querySelector('.cine')?.remove();document.body.classList.remove('cineon');bgmStop()}
+function restartGame(){const p=G.party,d=G.draw;stopAll();pzClose();G=fresh();G.party=p;G.draw=d;save();COVER=false;render();scrollTo(0,0)}
+function toCover(){stopAll();pzClose();COVER=true;render();scrollTo(0,0)}
+function pzClose(){$('#pz')?.remove()}
+function pzBox(h){pzClose();const d=document.createElement('div');d.id='pz';d.className='pz';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=`<div class="pzc">${h}</div>`;
+  d.onclick=e=>{if(e.target===d)pzClose()};document.body.appendChild(d);d.querySelector('button')?.focus();return d}
+function pzConfirm(t,msg,ok,fn){const d=pzBox(`<h2>${esc(t)}</h2><p>${esc(msg)}</p><button class="pz-b danger" id="pzok">${esc(ok)}</button><button class="pz-b" id="pzno">取消</button>`);
+  d.querySelector('#pzok').onclick=fn;d.querySelector('#pzno').onclick=()=>COVER?pzClose():pzOpen()}
+function pzOpen(){
+  const where=G.phase==='play'?`選舉篇・${ds(G.t)}`:G.phase==='rule'?`治國篇・${half(G.R.t)}`:'結局';
+  const d=pzBox(`<h2>❚❚ 遊戲暫停</h2><p><b>${esc(G.party.name)}</b>・${esc(where)}<br><small>進度會自動存檔</small></p>
+    <button class="pz-b go" id="pz1">▶ 繼續遊戲</button>
+    <button class="pz-b" id="pz2">↺ 重新開局（回到創黨介面）</button>
+    <button class="pz-b" id="pz3">⌂ 回到封面</button>`);
+  d.querySelector('#pz1').onclick=pzClose;
+  d.querySelector('#pz2').onclick=()=>pzConfirm('重新開局？','目前這局的進度會消失，回到創黨介面。政黨名稱、顏色和黨徽會保留。','確定重新開局',restartGame);
+  d.querySelector('#pz3').onclick=()=>{const was=G.phase;toCover();if(was==='play'||was==='rule')save()};
+}
+function pzMount(){
+  const on=!COVER&&['play','rule','end','end2'].includes(G.phase);let b=$('#pzb');
+  document.body.classList.toggle('haspz',on);
+  if(!on){b?.remove();return}
+  if(!b){b=document.createElement('button');b.id='pzb';b.className='pzb';b.setAttribute('aria-label','暫停選單');b.innerHTML='❚❚';b.onclick=pzOpen;document.body.appendChild(b)}
+}
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pz')){pzClose();return}if(!COVER&&['play','rule','end','end2'].includes(G?.phase)&&$('#modal').hidden&&!document.querySelector('.cine'))pzOpen()},true);
+
 const ro=new ResizeObserver(()=>chartSVG($('#chart')));ro.observe(document.body);
 addEventListener('keydown',e=>{
-  if(G?.phase!=='play'||!$('#modal').hidden||!$('#flash').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;
+  if(G?.phase!=='play'||COVER||$('#pz')||!$('#modal').hidden||!$('#flash').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;
   if(G.res&&(e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){e.preventDefault();nextQ();return}
   const n=+e.key;if(!G.res&&n>=1&&n<=5){const b=$(`.qc [data-o="${n-1}"]`);if(b&&!b.disabled)b.click()}
 });
@@ -2354,7 +2453,7 @@ addEventListener('keydown',e=>{
 function boot(d){
   G=(d&&d.G&&d.G.v===2)?d.G:(loadSave()||fresh());
   if(G.legs==null)G.legs=0;if(!G.hist)G.hist=[];
-  render();if(G.phase==='play'&&!G.res)run();if(G.phase==='rule'){if(!G.R.st.debt&&G.R.st.debt!==0){G.R.st.debt=32;G.R.st.energy=30;G.R.st.aging=40;G.R.cyc=0;G.R.cool=0}if(!G.R.res)rRun()}
+  render();if(COVER)return;if(G.phase==='play'&&!G.res)run();if(G.phase==='rule'){if(!G.R.st.debt&&G.R.st.debt!==0){G.R.st.debt=32;G.R.st.energy=30;G.R.st.aging=40;G.R.cyc=0;G.R.cool=0}if(!G.R.res)rRun()}
 }
 window.claude?.hot?.snapshot?.(()=>({G}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
