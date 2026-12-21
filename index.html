@@ -489,8 +489,8 @@ body.cineon .top{z-index:62}
 .w40{position:relative;width:min(92vw,1000px);height:60vh}
 .rift{position:absolute;right:4%;top:50%;width:min(46vmin,420px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:conic-gradient(#7b2cbf,#10002b,#c77dff,#240046,#7b2cbf);filter:blur(10px);animation:gal 3s linear infinite,rp 2s ease-in-out infinite alternate;box-shadow:0 0 120px #9d4edd}
 @keyframes rp{to{filter:blur(18px)}}
-.hero{position:absolute;left:10%;top:50%;transform:translateY(-50%);padding:22px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.55),transparent 70%);filter:drop-shadow(0 0 30px #ffd54a);animation:gin 1.2s ease-out both}
-.hero svg,.hero img{display:block;width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 4px #ffd54a,0 0 60px #ffd54a}
+.w40hero{position:absolute;left:10%;top:50%;transform:translateY(-50%);padding:22px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.55),transparent 70%);filter:drop-shadow(0 0 30px #ffd54a);animation:gin 1.2s ease-out both}
+.w40hero svg,.w40hero img{display:block;width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 4px #ffd54a,0 0 60px #ffd54a}
 .w40 .ray{position:absolute;left:calc(10% + 150px);right:calc(4% + min(23vmin,210px));top:50%;height:6px;background:linear-gradient(90deg,#fff6c2,#ffd54a,#fff);box-shadow:0 0 30px #ffd54a;transform-origin:left;animation:ray 1s 1s ease-out both}
 @keyframes ray{from{transform:scaleX(0)}}
 .cap{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);width:min(92vw,820px);text-align:center;opacity:0;font-family:system-ui,"Noto Sans TC",sans-serif}
@@ -2078,7 +2078,7 @@ function cine40k(){
   at(7600,()=>{scene(`<div class="galaxy" aria-hidden="true"><i class="arm"></i><i class="arm a2"></i><i class="core"></i>${Array.from({length:40},()=>`<em style="left:${rnd(10,90)}%;top:${rnd(15,85)}%;animation-delay:${rnd(.5,4)}s"></em>`).join('')}</div>`);
     yr(y0+100,y0+600,2000);at(1300,()=>cap('500 年後','中華民族與世界達成共識，決定向浩瀚宇宙發展。'))});
   // 3. 四萬年後：亞空間
-  at(14200,()=>{ov.classList.add('warp');scene(`<div class="w40" aria-hidden="true"><div class="rift"></div><div class="hero">${emb(G.party,120)}</div><i class="ray"></i></div>`);
+  at(14200,()=>{ov.classList.add('warp');scene(`<div class="w40" aria-hidden="true"><div class="rift"></div><div class="w40hero">${emb(G.party,120)}</div><i class="ray"></i></div>`);
     yr(y0+600,y0+40000,2600);at(1800,()=>cap('40000 年後',`${LD()} 成為拯救世界、與亞空間對抗的人類救星。`))});
   at(21000,()=>{$('#cap').classList.remove('on');const t=document.createElement('div');t.className='t40';t.innerHTML='<small>BEST END・最佳結局</small><b>40K</b>';ov.appendChild(t)});
   at(25500,fin);
