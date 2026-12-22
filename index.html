@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台灣政黨選舉模擬器</title>
-<meta name="description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，31 種結局，免費線上玩。">
+<meta name="description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，28 種結局，免費線上玩。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="台灣政黨選舉模擬器">
 <meta property="og:title" content="台灣政黨選舉模擬器">
-<meta property="og:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，31 種結局，免費線上玩。">
+<meta property="og:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，28 種結局，免費線上玩。">
 <meta property="og:url" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/">
 <meta property="og:image" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/og.png">
 <meta property="og:image:width" content="1200">
@@ -16,9 +16,9 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="台灣政黨選舉模擬器">
-<meta name="twitter:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，31 種結局，免費線上玩。">
+<meta name="twitter:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，28 種結局，免費線上玩。">
 <meta name="twitter:image" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/og.png">
-<meta name="claude:search" content="台灣政黨選舉模擬器是一款台灣政治諷刺的選擇型遊戲：玩家在藍綠兩大黨之外創立新政黨，自選黨名、顏色與黨徽（預設圖案、上傳圖片或手繪）。主畫面是真實縣市邊界的台灣勢力地圖，從 2028 到 2031 年每兩個月跳出一道問題，共 24 題，例如被對手指控時要帶風向、澄清還是道歉，每個選擇都會即時改變支持度。途中有 2030 地方選舉逐縣市開票，最後挑戰 2032 總統大選，走向當選、敗選、入獄、遇刺等十二種結局。">
+<meta name="claude:search" content="台灣政黨選舉模擬器是一款台灣政治諷刺的選擇型遊戲：玩家在藍綠兩大黨之外創立新政黨，自選黨名、顏色與黨徽（預設圖案、上傳圖片或手繪）。主畫面是真實縣市邊界的台灣勢力地圖，從 2028 到 2031 年每兩個月跳出一道問題，共 24 題，例如被對手指控時要帶風向、澄清還是道歉，每個選擇都會即時改變支持度。途中有 2030 地方選舉逐縣市開票，最後挑戰 2032 總統大選，走向當選、敗選、入獄、遇刺等結局；當選後進入治國篇，共 28 種結局。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -751,6 +751,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.975)}
 .cnd h2{color:#ff5b5b}.cnd ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.cnd li{display:flex;gap:10px;background:rgba(255,255,255,.07);border-left:5px solid var(--c);border-radius:6px;padding:7px 12px;font-size:15px;animation:rise .35s both}.cnd li b{flex:none;min-width:4.2em}
 .cnd-e{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.cnd-e span{background:#5a1218;color:#ffc9c9;border-radius:12px;padding:3px 10px;font-size:13px;font-weight:700}.imp .cnd-w{color:#ffde59;font-weight:900;font-size:16px}.cnd .go{width:100%}
 @media(prefers-reduced-motion:reduce){.cnd li,.ea .nb{animation:none}}
+.u-note{position:relative;z-index:3;color:#ffe9a8;font-weight:900;font-size:17px;text-align:center;padding:0 20px;text-shadow:0 2px 8px #000}
 @media(max-width:1180px){.pl{width:236px}.pr{width:370px}.mapw{left:256px;right:390px}.src{right:396px}}
 @media(max-width:900px){
   .stage{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;padding-bottom:0}
@@ -814,14 +815,11 @@ const D=t=>({y:2028+Math.floor(t/6),m:2+2*(t%6)}),ds=t=>`${D(t).y} 年 ${D(t).m}
 const ENDS={
   win:{st:'當選',tone:'win',n:'當選總統',g:1,d:'第三勢力首度入主總統府。開票夜，支持者在凱道上揮舞你的黨旗：四年佈局，換來一夜政黨輪替。'},
   narrow:{st:'當選',tone:'win',n:'驚險當選',g:1,d:'差距不到 1.5 個百分點，對手連夜聲請驗票。但結果沒有改變：你贏了。'},
-  void:{st:'無效',tone:'dark',n:'當選無效',d:'你確實拿到最多票。但檢方掌握買票證據，法院判決當選無效，總統府的椅子還沒坐熱。'},
   second:{st:'落選',tone:'paper',n:'惜敗',d:'你打破了兩黨壟斷的神話，卻差了臨門一腳。支持者在競選總部外久久不散。'},
   third:{st:'落選',tone:'paper',n:'第三勢力夢碎',d:'藍綠夾殺之下，你的選票被「棄保」效應吸乾。第三勢力，又一次止步。'},
   bubble:{st:'泡沫',tone:'paper',n:'泡沫化',d:'得票率不到 5%，媒體開始用「曇花一現」形容你的政黨。'},
-  jail:{st:'入獄',tone:'dark',n:'鋃鐺入獄',d:'貪汙罪證確鑿，主席被判重刑定讞。黨部的招牌，在一個雨天被拆了下來。'},
-  detained:{st:'收押',tone:'dark',n:'羈押禁見，無法參選',d:'選前檢調收押主席，禁見期間錯過登記。你的名字，沒有出現在選票上。'},
+  jail:{st:'入獄',tone:'dark',n:'鋃鐺入獄',d:'黑錢、買票罪證確鑿，主席被判重刑定讞。黨部的招牌，在一個雨天被拆了下來。'},
   shot:{st:'遇刺',tone:'bw',n:'遇刺身亡',d:'掃街途中的槍聲終結了一切。社會震驚，但政黨失去了唯一的核心。'},
-  bankrupt:{st:'破產',tone:'paper',n:'破產解散',d:'黨庫負債累累，房東換了鎖。政黨在財務危機中宣告解散。'},
   merged:{st:'併黨',tone:'paper',n:'被併黨',d:'你接受了合併。第三勢力成為大黨的一個派系，從此不再有自己的顏色。'},
   petition:{st:'出局',tone:'paper',n:'連署失敗',d:'連署書不足法定門檻，你甚至沒能站上總統大選的起跑線。'}
 };
@@ -1235,7 +1233,7 @@ function advance(){
   fix();G.t++;
   if(G.t<24)newPeriod();
 }
-function chkEnd(){const s=S();if(s.legal>=100){end(G.t>=19?'detained':'jail');return true}if(s.fund<-3000){end('bankrupt');return true}return false}
+function chkEnd(){const s=S();if(s.legal>=100){end('jail');return true}return false}
 function run(){
   if(G.phase!=='play')return;
   if(chkEnd())return;
@@ -1383,8 +1381,8 @@ function special(it){
       const sorted=[...rs].sort((a,b)=>b.v-a.v),rank=sorted.findIndex(x=>x.k==='me')+1,margin=sorted[0].v-sorted[1].v;
       G.final={share:r.me,rank,margin,pres};
       $('#after').innerHTML=`<div class="mres">${mapSVG({res:pres,mini:1})}<div><h3>各縣市得票最高</h3>${govLegend(pres)}</div></div>`;
-      const id=rank===1?(G.bought&&chance(.6)?'void':margin<1.5?'narrow':'win'):rank===2?'second':r.me>=5?'third':'bubble';
-      if(rank===1)bgmFor(id==='void'?'e1_win':'e1_'+id,'good'); // 開票確定當選就開始播，接續到結局
+      const id=rank===1?(G.bought&&chance(.5)?'jail':margin<1.5?'narrow':'win'):rank===2?'second':r.me>=5?'third':'bubble';
+      if(rank===1&&id!=='jail')bgmFor('e1_'+id,'good'); // 開票確定當選就開始播，接續到結局
       const b=$('#okb');b.disabled=false;b.textContent='看結局';b.onclick=()=>end(id);
     });return;
   }
@@ -1507,7 +1505,7 @@ function qCard(){
   const q=Q[it.id],txt=esc(q.text(it)).replace(it.c?esc(CN(it.c)):'\u0000',m=>`<span class="cn">${m}</span>`);
   return `<div class="qh"><span class="k">${q.k}</span><span class="t"><span>${ds(G.t)}</span><span>${q.re?'突發狀況':`第 ${G.t+1} / 24 題`}</span></span></div><div class="qb" id="qb">
     <p class="qt">${txt}</p>
-    <div class="opts">${q.opts.map((o,i)=>{const ok=optOK(o),t=typeof o.t==='function'?o.t(it):o.t;return `<button class="op${/買票|貪|顧問費|笑納|謠言|抹黑|網軍|反咬/.test(t)?' r':''}" data-o="${i}" ${ok?'':'disabled'}><span class="no">${i+1}</span><b>${esc(t)}</b><span class="co">${o.cost?fmt(o.cost)+' 萬':''}</span><small>${!ok&&o.cost?'資金不足':esc(o.h||'')}</small></button>`}).join('')}</div></div>`;
+    <div class="opts">${q.opts.map((o,i)=>{const ok=optOK(o),t=typeof o.t==='function'?o.t(it):o.t;return `<button class="op${/買票|貪|顧問費|笑納|謠言|抹黑|網軍|反咬/.test(t)||o.r?' r':''}" data-o="${i}" ${ok?'':'disabled'}><span class="no">${i+1}</span><b>${esc(t)}</b><span class="co">${o.cost?fmt(o.cost)+' 萬':''}</span><small>${!ok&&o.cost?'資金不足':esc(o.h||'')}</small></button>`}).join('')}</div></div>`;
 }
 function rumorInput(i){
   const it=G.queue[0],o=Q[it.id].opts[i];
@@ -1537,7 +1535,7 @@ function renderGame(){
     <div class="fl"><div class="supv"><small>${esc(p.name)} 支持度</small><div class="n"><b id="supn">${r1(dv)}%</b>${R?`<em class="${R.a.sup>=R.b.sup?'up':'dn'}">${R.a.sup>=R.b.sup?'▲':'▼'} ${r1(Math.abs(R.a.sup-R.b.sup))}</em>`:''}</div>
       <div class="opps"><span style="--c:${OPP.blue.c}">藍天 ${r1(G.opp.blue)}%</span><span style="--c:${OPP.green.c}">綠野 ${r1(G.opp.green)}%</span></div></div>
       <div class="bars">${bars.map(([n,k,bad])=>`<div class="bar${bad?' bad':''}"><span>${n}</span><em></em><b>${Math.round(s[k])}</b><span class="tr"><i style="width:${s[k]}%"></i></span></div>`).join('')}</div>
-      <div class="chips">${G.skel?`<span class="chip w">未爆彈 ×${G.skel}</span>`:''}${G.mayors?`<span class="chip">縣市長 ${G.mayors} 席</span>`:''}${G.legs?`<span class="chip">立委 ${G.legs} 席</span>`:''}${G.stadC.length?`<span class="chip">巨蛋 ×${G.stadC.length}</span>`:''}<span class="chip">執政：${ON(G.ruler)}・${OPP[G.ruler].pres28}總統</span>${G.qual?'<span class="chip">已取得參選資格</span>':''}</div></div>
+      <div class="chips">${G.skel?`<span class="chip w">未爆彈 ×${G.skel}</span>`:''}${G.dirty?`<span class="chip w">黑錢 ×${G.dirty}</span>`:''}${G.prov||G.lcl?`<span class="chip w">仇家 ×${(G.prov||0)+(G.lcl||0)}</span>`:''}${G.mayors?`<span class="chip">縣市長 ${G.mayors} 席</span>`:''}${G.legs?`<span class="chip">立委 ${G.legs} 席</span>`:''}${G.stadC.length?`<span class="chip">巨蛋 ×${G.stadC.length}</span>`:''}<span class="chip">執政：${ON(G.ruler)}・${OPP[G.ruler].pres28}總統</span>${G.qual?'<span class="chip">已取得參選資格</span>':''}</div></div>
     <div class="fl side"><h3>民調走勢</h3><svg class="chart" id="chart"></svg>${legend()}</div>
     <div class="fl"><div class="mtabs tabs" id="mtabs"><button data-m="gov" aria-pressed="${G.mapMode!=='loc'}">縣市長版圖</button><button data-m="loc" aria-pressed="${G.mapMode==='loc'}">我的地方實力</button></div>${G.mapMode==='loc'?'<p style="margin:0;font-size:13px;color:var(--mute)">顏色越深，代表你在當地經營越久。地方選舉時會轉成選票。</p>':govLegend(G.gov)}</div>
     ${sel?`<div class="fl cinfo"><button class="x" id="cx" aria-label="關閉">×</button><h3>${sel.n}</h3><p>選舉人約 ${sel.v} 萬・${leanTxt(sel.L)}</p><div class="who"><span class="sq" style="background:${PCOL(G.gov[sel.id])}"></span>縣市長：<b>${esc(PNAME(G.gov[sel.id]))}</b></div><p>我的地方實力：<b style="color:var(--ink)">${Math.round(G.loc[sel.id]||0)}</b> / 25${G.stadC.includes(sel.id)?`・有「${esc(p.short)}巨蛋」`:''}</p></div>`:''}
@@ -1729,7 +1727,7 @@ function natFix(){const R=G.R;if(!R?.nat)return;
   if(R.nat.us.own)R.nat.hi.own=1}
 const occ=()=>ALLN.reduce((a,k)=>a+(G.R.nat[k]?.own?(NAT[k].sz||1)*Math.max(.25,1-.25*(G.R.nat[k].dev?.civ||0)):0),0);
 // k 被攻打時，j 是否有同盟義務
-const bound=(k,j)=>NAT[k].x?NAT[k].pact.includes(j):!NAT[j].x&&NAT[k].bloc!=='N'&&NAT[j].bloc===NAT[k].bloc||k==='us'&&(j==='ca'||j==='au');
+const bound=(k,j)=>G.R.hege&&HGB[k]?false:NAT[k].x?NAT[k].pact.includes(j):!NAT[j].x&&NAT[k].bloc!=='N'&&NAT[j].bloc===NAT[k].bloc||k==='us'&&(j==='ca'||j==='au');
 const ELP=EA._p;
 const POL={
   chip:{n:'半導體國家隊',ty:'tech',d:{tech:2,eco:1,energy:-1}},ai:{n:'全民 AI 教育',ty:'tech',d:{tech:2,debt:.5}},
@@ -1891,7 +1889,7 @@ const RQ={
     {t:'國家級高薪攬才',h:'',f:()=>{rf({tech:3,debt:5});return '台灣成為亞洲工程師最想去的地方。'}},
     {t:'放任市場',h:'',f:()=>{rf({tech:-4,aging:2});return '人才持續流失。'}}]},
   un:{k:'聯合國',text:()=>'友邦提案讓台灣重返聯合國。',opts:[
-    {t:'全力遊說',h:'國際地位夠高才有機會',f:()=>{const ok=RS().intl>50&&chance(.5);rf(ok?{intl:10,pop:6}:{intl:1,debt:2},{cn:-12});if(ok){G.R.unOK=1;rsay('聯合國大會通過台灣觀察員席次')}return ok?'聯大表決通過觀察員席次！':'提案在大會被擱置，但支持票創新高。'}},
+    {t:'全力遊說',h:'國際地位夠高才有機會',f:()=>{const ok=RS().intl>35&&chance(.6);rf(ok?{intl:10,pop:6}:{intl:1,debt:2},{cn:-12});if(ok){G.R.unOK=1;rsay('聯合國大會通過台灣觀察員席次')}return ok?'聯大表決通過觀察員席次！':'提案在大會被擱置，但支持票創新高。'}},
     {t:'暫緩，以免刺激北京',h:'',f:()=>{rf({pop:-2},{cn:4});return '友邦失望。'}}]},
   russia:{k:'外交',text:()=>'俄羅斯邀請台灣參加聯合軍演。',opts:[
     {t:'接受',h:'',f:()=>{rf({mil:2},{ru:15,us:-15,jp:-6});rsay('台俄聯合軍演，全世界傻眼');return '全世界都傻眼。'}},
@@ -2043,7 +2041,7 @@ function rReact(){
 /* 每期共軍攻台機率：越常對外開戰、佔領越多，北京越有理由動手 */
 function invP(){
   const R=G.R,s=R.st,cn=R.nat.cn;if(cn.own)return 0;
-  const p=.015+Math.max(0,-cn.rel-40)/700+(cn.mil>s.mil*3?.02:0)+(R.nuke?.1:0)+(R.type==='comm'?-.015:0)+(R.thr||0)*.03+R.wars*.04+ownN()*.05;
+  const p=.015+Math.max(0,-cn.rel-40)/700+(cn.mil>s.mil*3?.02:0)+(R.nuke?.18:0)+(R.type==='comm'?-.015:0)+(R.thr||0)*.03+R.wars*.04+ownN()*.05;
   return clamp(p,.005,.5);
 }
 function rAdvance(){
@@ -2074,17 +2072,17 @@ function rAdvance(){
 function rChk(){
   const R=G.R,s=R.st;
   if(s.eco<4||s.debt>=100){end2('collapse');return true}
-  if(R.type==='milit'&&s.pop<10||s.pop<5){end2('coup');return true}
-  if(R.wars>=5&&avgRel()<-65){end2('ww3');return true}
+  if(R.type==='milit'&&s.pop<12||s.pop<5){end2('coup');return true}
+  if(R.wars>=(R.hege?9:R.nuke?3:5)&&avgRel()<(R.nuke?-45:-60)){end2('ww3');return true}
   return false;
 }
 function rFinal(){
   const R=G.R,s=R.st,ty=R.type,rest=CORE.map(k=>R.nat[k]).filter(n=>!n.own),mr=rest.length?Math.min(...rest.map(n=>n.rel)):0;
   let id='ordinary';
-  if(R.conq.length>=3&&ALLN.reduce((t,k)=>t+(R.nat[k]?.own?(NAT[k].sz||1):0),0)>=2.4)id='hegemon';else if(ty==='comm')id='red';
-  else if(ty==='tech'&&s.tech>=85)id='techtopia';else if(ty==='demo'&&s.intl>=50&&s.pop>=52)id='beacon';
-  else if(ty==='neut'&&mr>=-25&&!R.wars)id='swiss';else if(ty==='trade'&&s.eco>=62)id='empire';else if(ty==='milit')id='garrison';
-  else if(R.unOK&&s.intl>=55)id='un';
+  if(ty==='comm')id='red';
+  else if(ty==='tech'&&s.tech>=80)id='techtopia';else if(ty==='demo'&&s.intl>=38&&s.pop>=48)id='beacon';
+  else if(ty==='neut'&&mr>=-40&&!R.wars)id='swiss';else if(ty==='trade'&&s.eco>=57)id='empire';else if(ty==='milit')id='garrison';
+  else if(R.unOK&&s.intl>=42)id='un';
   end2(id);
 }
 function rRun(){
@@ -2108,6 +2106,8 @@ function reelect(){
   const R=G.R,s=R.st,share=clamp(40+(s.pop-42)*.8+rnd(-4,4),18,68);
   if(share<40&&R.type==='milit'&&s.mil>=50){R.re=1;R.martial=1;rf({pop:-5,intl:-10},allRel(-8));rsay('總統宣布全國戒嚴，大選無限期延後',1);save();
     return flash({tv:1,band:'快訊・全國戒嚴',head:'大選延後，全國戒嚴！',sub:`連任民調只剩 ${r1(share)}%。${LD()}宣布「國家處於非常時期」，軍隊進駐各投票所。`,nums:[['民調',share,'%',1],['軍力',s.mil,'']]},()=>rRun())}
+  if(share<40&&R.type==='comm'){R.re=1;R.martial=1;rf({intl:-10},{cn:10,us:-15,jp:-10});rsay('執政黨宣布一黨專政，取消總統大選',1);save();
+    return flash({tv:1,band:'快訊・一黨專政',head:'總統大選取消！',sub:`連任民調只剩 ${r1(share)}%。${LD()}宣布：「人民已經選過了，不用再選。」`,nums:[['民調',share,'%',1]]},()=>rRun())}
   if(share<40){end2('oneterm');return}
   R.re=1;rsay(`${LD()}以 ${r1(share)}% 得票率連任成功`);save();
   flash({band:'2036 總統大選',head:`${LD()}連任成功！`,sub:`第二任期開始。剩下 ${16-R.t} 個半年，決定台灣的未來。`,nums:[['得票率',share,'%',1],['民心',s.pop,'']]},()=>rRun());
@@ -2146,6 +2146,7 @@ function warSides(W){
   const usm=W.k==='us'&&R.nat.hi?.own,fw=N.x||usm?.18:.28; // 新國家較好打；拿下夏威夷後有前進基地
   let A=s.mil*morF()*supF()*(W.def?1.35:N.x?1.1:usm?1.6:.62),B=n.mil*(W.def?.55:usm?1:N.land);
   if(W.def)A*=1+defBonus();
+  if(!W.def&&R.hege&&HGB[W.k])A*=HGB[W.k]; // 東亞霸主加成
   if(!W.def)A*=1+adjBonus(W.k).v; // 周圍佔領地的培養成果
   for(const a of W.ally)A+=R.nat[a].mil*(a==='us'?.38:.28);
   for(const b of W.foe)B+=R.nat[b].mil*(b==='us'?fw+.1:fw);
@@ -2249,7 +2250,7 @@ function warRound(tac){
   // 戰況
   const {A,B}=warSides(W),tm=[1.35,.85][tac]||1,vr=[1.3,.7][tac]||1;
   W.d=(A/(A+B)-.5)*85*tm+rn()*20*vr;
-  const adj=W.def?0:adjBonus(k).v,mo=!W.def&&(N.x||k==='us'||adj>=.3);W.d*=mo?1.3:.8;if(mo&&W.f>10)W.d+=W.f*.16; // 攻勢動能：過了中線守軍加速崩潰
+  const adj=W.def?0:adjBonus(k).v,mo=!W.def&&(N.x||k==='us'||adj>=.3||R.hege&&HGB[k]);W.d*=mo?1.3:.8;if(mo&&W.f>10)W.d+=W.f*.16; // 攻勢動能：過了中線守軍加速崩潰
                                                // 戰爭摩擦：推進遠比想像困難
   for(const e of WEV)if(chance(e[0])){log.push(e[1]);e[2](W);break}
   if(Math.abs(W.d)<6)log.push('雙方陷入僵持，前線寸土未進。');
@@ -2262,14 +2263,14 @@ function warRound(tac){
   if(!W.def&&N.nk&&W.f>=50&&!W.nkq&&chance(.5)){W.nkq=1;W.st='nk';save();return showWar()}
   if(W.f>=100)return warEnd('win');
   if(W.f<=-100)return warEnd('lose');
-  if(W.r>=6){if(W.def&&k==='cn'&&W.f<=-40){W.log.unshift('防線節節後退，解放軍兵臨台北。');return warEnd('lose')}W.log.unshift('戰事陷入長期僵持，雙方在國際壓力下停火。');return warEnd('cease')}
+  if(W.r>=6){if(W.def&&k==='cn'&&W.f<=-40){W.log.unshift('防線節節後退，解放軍兵臨台北。');return warEnd('lose')}if(!W.def&&W.f<=-25&&['jp','kp','us','hi','cn'].includes(k)){W.log.unshift('國軍後繼無力，對方發動總反攻。');return warEnd('lose')}W.log.unshift('戰事陷入長期僵持，雙方在國際壓力下停火。');return warEnd('cease')}
   if(rChk())return;
   save();showWar();
 }
 function nkChoice(go){
   const R=G.R,W=R.war,N=NAT[W.k];
   if(!go){rf({eco:2,intl:-2});W.log.unshift(`你接受了停火。${N.n}的核武退出戒備。`);return warEnd('cease')}
-  if(chance(.45)){W.log.unshift('核武戒備升到最高級。');R.war=null;save();return end2('ww3')}
+  if(chance(R.hege?.2:.6)){W.log.unshift('核武戒備升到最高級。');R.war=null;save();return end2('ww3')}
   W.f=Math.min(100,W.f+25);W.log.unshift(`${N.n}的核威脅最終沒有付諸行動，國軍繼續推進。`);W.st='go';
   if(W.f>=100)return warEnd('win');save();showWar();
 }
@@ -2292,7 +2293,7 @@ function warEnd(r){
       rsay(`國軍攻克${N.n}！亞太版圖改寫`);W.sum=`${N.n}納入台灣版圖。但占領需要駐軍、維穩與重建，各國開始把台灣當成威脅。`}
     }else if(r==='lose'){
       if(k==='kp'&&W.foe.includes('cn')||k==='cn'||W.foe.includes('cn')&&chance(.6)){R.lastWar={att:1,r:W.r,ally:W.ally.length,via:k==='kp'?'kp':null};R.war=null;save();return end2(k==='kp'?'kpgrace':'fallen')}
-      const pc=k==='jp'?.6:k==='us'||k==='hi'?.5:0; // 只有日本、美國有能力跨海吞併台灣
+      const pc=k==='jp'?.95:k==='us'||k==='hi'?.9:0; // 只有日本、美國有能力跨海吞併台灣
       if(chance(pc)){R.lastWar={att:1,r:W.r,ally:W.ally.length,by:N.sub||k};R.war=null;save();return end2(k==='jp'?'jpconq':'conq')}
       s.mil*=.45;rf({pop:-14,eco:-8,debt:12,intl:-10});n.rel=-90;
       rsay(`對${N.n}作戰慘敗，簽下屈辱和約`,1);W.sum='國軍潰敗，台灣被迫簽下和約、支付賠款。民心大跌，總統府外抗議不斷。';
@@ -2415,7 +2416,7 @@ function renderRule(){natFix();
     card=`<div class="fl cinfo"><button class="x" id="cx" aria-label="關閉">×</button><h3>${N.n}${n.own?'（已佔領）':''}</h3>
       ${n.own?'<p>這裡已經插上你的旗幟。占領區每期都要付出維穩成本。</p>'+(sel==='hi'?'<p>太平洋艦隊的母港在你手上，現在可以直接攻打美國本土。</p><button class="war" id="tous">前往美國本土 →</button>':'')+devCard(sel):`<p>軍力 <b style="color:var(--ink)">${Math.round(n.mil)}</b>（台灣 ${Math.round(s.mil)}）${N.gr?`・2026 全球第 ${N.gr} 名`:''}・經濟 ${Math.round(n.eco)}${N.nk?'・<b style="color:var(--red)">擁核</b>':''}</p>
       <p>對台印象：<b style="color:var(--ink)">${relWord(n.rel)}</b>（${Math.round(n.rel)}）・對台戒備：<b style="color:${(R.thr||0)>=1?'var(--red)':'var(--ink)'}">${thrWord((R.thr||threat())*(sel==='cn'?1.3:['jp','kr','ph','vn'].includes(sel)?1:NAT[sel].x?.4:.6))}</b></p><div class="rm"><i style="left:${(n.rel+100)/2}%"></i></div>
-      <p>勝算評估：<b style="color:${od<.25?'var(--red)':'var(--ink)'}">${oddsWord(od)}</b>（約 ${Math.round(od*100)}%）${adjBonus(sel).v?`<br><small class="dvp">周圍佔領地加成 +${pct(adjBonus(sel).v)}（${adjBonus(sel).src.map(j=>NAT[j].n).join('、')}）</small>`:''}${L.them.length?`<br><small>可能介入：${L.them.map(j=>NAT[j].n).join('、')}</small>`:''}</p>
+      <p>勝算評估：<b style="color:${od<.25?'var(--red)':'var(--ink)'}">${oddsWord(od)}</b>（約 ${Math.round(od*100)}%）${adjBonus(sel).v?`<br><small class="dvp">周圍佔領地加成 +${pct(adjBonus(sel).v)}（${adjBonus(sel).src.map(j=>NAT[j].n).join('、')}）</small>`:''}${R.hege&&HGB[sel]?`<br><small class="dvp">👑 東亞霸主加成：戰力大幅提升，各國不敢介入</small>`:''}${L.them.length?`<br><small>可能介入：${L.them.map(j=>NAT[j].n).join('、')}</small>`:''}</p>
       ${sel==='us'&&!R.nat.hi.own?'<p class="lockp">🔒 台灣打不到美國本土：太平洋艦隊擋在中間。必須先從夏威夷下手。</p><button class="war" id="tohi">第一階段：前往夏威夷 →</button>':`<button class="war" id="war" ${busy?'disabled':''}>${sel==='hi'?'偷襲珍珠港':sel==='us'?'第二階段：攻打美國本土':'宣戰'}</button>`}<small class="wh">${busy?(R.warT===R.t?'這半年已經打過仗了。':'先處理完眼前的事。'):'渡海作戰本來就難，強國還會拉盟友參戰。後果自負。'}</small>`}</div>`}
   $('#app').innerHTML=`<div class="stage rule">
   <header class="top"><div class="in">${emb(p,44)}
@@ -2427,7 +2428,7 @@ function renderRule(){natFix();
   </div><div class="prog"><i style="width:${R.t/16*100}%"></i></div></header>
   <div class="mapw" id="mapw">${eaSVG({click:1})}</div>
   <aside class="pl">
-    <div class="fl"><div class="supv"><small>綜合國力</small><div class="n"><b>${r1(power())}</b></div><div class="opps"><span style="--c:${p.color}">景氣 ${R.cyc>.6?'繁榮':R.cyc<-.6?'衰退':'持平'}</span><span style="--c:#888">征服 ${R.conq.length} 國</span>${R.cond?`<span style="--c:#d10f1f">國際譴責 ${R.cond} 次</span>`:''}${R.nat.cn.own?'':`<span style="--c:${invP()>=.12?'#d10f1f':'#888'}">共軍攻台風險 ${invW(invP())}</span>`}${defBonus()?`<span style="--c:#11803f">台海守備 +${pct(defBonus())}</span>`:''}<span style="--c:${(R.thr||0)>=1?'#d10f1f':'#888'}">周邊戒備 ${thrWord(R.thr||threat())}</span></div></div>
+    <div class="fl"><div class="supv"><small>綜合國力</small><div class="n"><b>${r1(power())}</b></div><div class="opps"><span style="--c:${p.color}">景氣 ${R.cyc>.6?'繁榮':R.cyc<-.6?'衰退':'持平'}</span>${R.hege?'<span style="--c:#e0a100">👑 東亞霸主</span>':''}<span style="--c:#888">征服 ${R.conq.length} 國</span>${R.cond?`<span style="--c:#d10f1f">國際譴責 ${R.cond} 次</span>`:''}${R.nat.cn.own?'':`<span style="--c:${invP()>=.12?'#d10f1f':'#888'}">共軍攻台風險 ${invW(invP())}</span>`}${defBonus()?`<span style="--c:#11803f">台海守備 +${pct(defBonus())}</span>`:''}<span style="--c:${(R.thr||0)>=1?'#d10f1f':'#888'}">周邊戒備 ${thrWord(R.thr||threat())}</span></div></div>
       <div class="bars">${SK.map(bar).join('')}</div><div class="xbars">${XK.map(xbar).join('')}</div></div>
     <div class="fl"><h3 style="font-size:15px;font-weight:900;margin:0 0 6px">國家路線</h3>${ty?`<span class="typeb" style="--c:${ty.c}">${ty.n}</span>`:'<span class="typeb none">尚未成形</span>'}
       <div class="slots">${[0,1,2].map(i=>{const q=R.slots[i];return q?`<div class="slot on" style="--c:${TYPES[POL[q].ty].c}">${POL[q].n}</div>`:'<div class="slot">空國策槽</div>'}).join('')}</div>
@@ -2560,7 +2561,7 @@ async function fillXImg(root){
 const xHTML=(posts,head)=>`<div class="xtl" aria-label="X 貼文">${head?`<div class="xh">${esc(head)}</div>`:''}${posts.map(p=>`<div class="xp"><i class="xav" style="background:${p.c}">${esc(p.nm.slice(0,1))}</i><div class="xbd"><div class="xn"><b>${esc(p.nm)}</b><span>@${esc(p.id)}・${esc(p.tm)}</span></div><p>${esc(p.tx)}</p>${p.img?`<div class="xim" data-img="${esc(p.img)}"></div>`:''}<div class="xa"><span>💬 ${fmt(p.r)}</span><span>🔁 ${fmt(p.rt)}</span><span>♥ ${fmt(p.lk)}</span></div></div></div>`).join('')}</div>`;
 
 /* --- 治國結局 --- */
-function titles2(){const R=G.R,t=[];if(R.type)t.push(TYPES[R.type].n);t.push(R.conq.length?`征服 ${R.conq.length} 國`:R.inv?'守住台海':R.wars?'好戰分子':'和平使者');t.push(R.martial?'戒嚴總統':R.re?'連任總統':'一任總統');return t}
+function titles2(){const R=G.R,t=[];if(R.hege)t.push('東亞霸主');if(R.type)t.push(TYPES[R.type].n);t.push(R.conq.length?`征服 ${R.conq.length} 國`:R.inv?'守住台海':R.wars?'好戰分子':'和平使者');t.push(R.martial?'戒嚴總統':R.re?'連任總統':'一任總統');return t}
 const CNIDS=['北京大爷','东北老铁','湖南辣妹子','wb_7788','user_8848','川渝火锅控','上海小囡'];
 function pttFallen(){
   const R=G.R,att=R.lastWar?.att,L=[
@@ -2733,13 +2734,13 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pz')){pzClose()
 /* ---------- 結局圖鑑：分類＋稀有度 ---------- */
 const RAR={N:{n:'普通'},R:{n:'稀有'},SR:{n:'史詩'},SSR:{n:'傳說'},UR:{n:'神話'}};
 const RLV={N:0,R:1,SR:2,SSR:3,UR:4},FD=[.35,.55,.9,1.5,2.4];
-const ERAR={win:'SR',narrow:'SR',void:'R',second:'N',third:'N',bubble:'N',jail:'R',detained:'R',shot:'SR',bankrupt:'N',merged:'N',petition:'N',
+const ERAR={win:'SR',narrow:'SR',second:'N',third:'N',bubble:'N',jail:'R',shot:'SR',merged:'N',petition:'N',
   techtopia:'SSR',beacon:'SR',un:'SSR',swiss:'SR',empire:'SR',hegemon:'SSR',mainland:'UR',superpower:'SSR',
   red:'R',garrison:'R',coup:'SR',ordinary:'N',oneterm:'N',collapse:'R',jpconq:'SR',conq:'R',fallen:'SSR',kpgrace:'SSR',ww3:'SSR'};
 const ECAT=[
   {s:1,n:'🏆 選舉勝利',k:['narrow','win']},
-  {s:1,n:'📉 選舉落敗',k:['second','third','bubble','petition','merged','bankrupt']},
-  {s:1,n:'⚖ 司法與意外',k:['void','jail','detained','shot']},
+  {s:1,n:'📉 選舉落敗',k:['second','third','bubble','petition','merged']},
+  {s:1,n:'⚖ 司法與意外',k:['jail','shot']},
   {s:2,n:'🌏 光明治國',k:['swiss','beacon','empire','un','techtopia']},
   {s:2,n:'⚔ 霸權之路',k:['hegemon','superpower','mainland']},
   {s:2,n:'🍵 平淡收場',k:['ordinary','oneterm']},
@@ -2771,7 +2772,7 @@ function unlockArm(){
     clearInterval(UNLT);const u=G.unl;G.unl=null;save();setTimeout(()=>playUnlock(u),350);
   },250);
 }
-function playUnlock(u){
+function playUnlock(u,o={}){
   const v=(u[0]===1?ENDS:ENDS2)[u[1]];if(!v)return;
   const r=ERAR[u[1]]||'N',lv=RLV[r],fd=FD[lv],tg=endTag(v);
   const np=[0,10,26,44,80][lv];
@@ -2780,15 +2781,15 @@ function playUnlock(u){
   d.style.setProperty('--fd',fd+'s');
   d.innerHTML=`${lv>=3?'<div class="u-rays"></div>':''}${lv>=4?'<div class="u-rays u2"></div><div class="u-ring"></div><div class="u-ring r2"></div><div class="u-ring r3"></div>':''}
     <div class="u-flash"></div><div class="u-pt">${parts}</div>
-    <div class="u-head">${lv>=4?'⚠ 神話級結局 ⚠':lv>=3?'★ 傳說結局解鎖 ★':lv>=2?'史詩結局解鎖！':'結局解鎖'}</div>
+    <div class="u-head">${o.head?o.head:lv>=4?'⚠ 神話級結局 ⚠':lv>=3?'★ 傳說結局解鎖 ★':lv>=2?'史詩結局解鎖！':'結局解鎖'}</div>
     <div class="u-card"><div class="u-in"><div class="u-back"><span>？</span></div>
-      <div class="u-front"><i>${r}</i><small>${u[0]===1?'選舉篇':'治國篇'}・${RAR[r].n}</small><b>${esc(v.n)}</b>${tg?`<span>${tg}</span>`:''}</div></div></div>
+      <div class="u-front"><i>${r}</i><small>${u[0]===1?'選舉篇':'治國篇'}・${RAR[r].n}</small><b>${esc(v.n)}</b>${o.sub||tg?`<span>${o.sub||tg}</span>`:''}</div></div></div>${o.note?`<div class="u-note">${o.note}</div>`:''}
     <div class="u-tip">點一下繼續</div>`;
   document.body.appendChild(d);
   sfxUnlock(lv);
   if(lv>=3&&!RM.matches)setTimeout(()=>fxShake(lv>=4?14:8),fd*1000);
   let done=false;
-  const close=()=>{if(done)return;done=true;d.classList.add('out');removeEventListener('keydown',kd,true);setTimeout(()=>d.remove(),320);sfx('close');
+  const close=()=>{if(done)return;done=true;d.classList.add('out');removeEventListener('keydown',kd,true);setTimeout(()=>d.remove(),320);sfx('close');if(o.cb){o.cb();return}
     const c=document.querySelector(`.ec[data-k="${u[1]}"]`);if(c){c.scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'});setTimeout(()=>c.classList.add('fresh'),300)}};
   const kd=e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();close()}};
   setTimeout(()=>{d.onclick=close;addEventListener('keydown',kd,true)},Math.min(fd*1000,900));
@@ -3069,8 +3070,8 @@ addEventListener('resize',()=>{const b=$('#mapw');if(b?.querySelector('.ea'))evA
 
 /* ---------- 偷襲珍珠港 ---------- */
 const PEARL=[
-  {t:'週日清晨空襲',h:'艦載機低空突襲，打中就是重創，失手會被反咬一口',p:s=>.38+s.tech/420,win:[.55,34],lose:[.95,-22]},
-  {t:'無人潛艇封港',h:'把太平洋艦隊堵在港內，比較穩',p:s=>.52+s.tech/420,win:[.75,18],lose:[.97,-10]},
+  {t:'週日清晨空襲',h:'艦載機低空突襲，打中就是重創，失手會被反咬一口',p:s=>Math.min(.95,.38+s.tech/420+(G.R.hege?.22:0)),win:[.55,34],lose:[.95,-22]},
+  {t:'無人潛艇封港',h:'把太平洋艦隊堵在港內，比較穩',p:s=>Math.min(.95,.52+s.tech/420+(G.R.hege?.22:0)),win:[.75,18],lose:[.97,-10]},
   {t:'先遞交宣戰書再開打',h:'光明正大：沒有奇襲效果，但國際觀感好一點',p:()=>1,win:[1,0],lose:[1,0],fair:1}];
 function pearl(){
   const R=G.R,f=$('#flash');f.onclick=null;
@@ -3144,6 +3145,67 @@ function condShow(cb){
   f.hidden=false;sfx('extra');fxShake(5+3*(W.cl||0));$('#cno').onclick=()=>{f.innerHTML='';cb()};setTimeout(()=>$('#cno')?.focus({preventScroll:true}),50);
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('.cinfo [data-dev]');if(!b||b.disabled||!G?.R?.sel)return;const k=G.R.sel,m=devDo(k,b.dataset.dev);if(!m)return;sfx('up');renderRule();const t=$('.dvc');if(t)t.insertAdjacentHTML('afterbegin',`<p class="dvm">${esc(m)}</p>`)});
+
+/* ---------- 選舉篇：黑錢與挑釁（紅色選項） ---------- */
+const dirt=(m,l=10)=>{const s=S();s.fund+=m;s.legal+=l;G.skel++;G.dirty=(G.dirty||0)+1};
+const prov=(lo,h=13)=>{const s=S();s.heat+=h;s.fame+=4;s.img-=5;sup(.5);G.prov=(G.prov||0)+1;if(lo)G.lcl=(G.lcl||0)+1};
+const BLK='大把現金進帳，但他黨揭發的機率大增',PRV='支持度衝高，但兩黨都恨你',LCL='支持度衝高，但會惹到地方勢力';
+{const add=(id,...o)=>{for(const x of o){x.r=1;Q[id].opts.push(x)}};
+ add('first',{t:'嗆爆兩黨：「藍綠都是詐騙集團」',h:PRV,f:()=>{prov();opp('blue',-.6);opp('green',-.6);say(`${LD()}建黨首日開嗆：「藍綠都是詐騙集團」`);return '記者會炸開。兩黨發言人同一天發聲明罵你，這是他們十年來第一次意見一致。'}});
+ add('money',{t:'挪用政黨補助款，買自己的房',h:BLK,f:()=>{dirt(4200,14);return '帳面上寫「黨部修繕費」。修的是你家的廚房。'}});
+ add('stadium',{t:'蓋！順便抽三成回扣',h:BLK,f:i=>{dirt(5500,16);sup(2.4);local(i.c,8);G.stadC.push(i.c);return '球場動工了，座位少了三千個，你的帳戶多了五千五百萬。'}},{t:'公開議長的索賄錄音',h:LCL,f:i=>{prov(1);local(i.c,-4);say(`${LD()}公布${CN(i.c)}議長錄音，地方派系震怒`);return '錄音播出當晚，你的服務處收到一把冥紙。'}});
+ add('service',{t:'點名地方派系：「就是你們貪掉的」',h:LCL,f:i=>{prov(1);say(`${LD()}在${CN(i.c)}點名地方派系貪掉工程款`,1);return '派系大老在鏡頭前笑了笑，說：「年輕人，走路小心。」'}});
+ add('temple',{t:'開直播嗆宮廟主委是黑道',h:LCL,f:i=>{prov(1,16);local(i.c,-6);say(`${LD()}在${CN(i.c)}開直播嗆宮廟主委`,1);return '直播衝到二十萬人觀看，廟口停了三排黑色轎車。'}});
+ add('talkshow',{t:'拍桌翻臉，兩黨祖宗十八代一起罵',h:PRV,f:()=>{prov(0,16);opp('blue',-.8);opp('green',-.8);return '主持人躲到桌子底下。片段一夜破千萬點閱，兩黨支持者約好一起包圍你的黨部。'}});
+ add('leak',{t:'兩黨的醜聞一次全爆，加碼地方樁腳名單',h:'兩黨和地方勢力同時得罪光',f:()=>{prov(1,18);opp('blue',-1.6);opp('green',-1.6);say(`${LD()}公布兩黨樁腳名單，政壇大地震`,1);return '名單上有一百二十個名字，其中三十個人今晚就在找你。'}});
+ add('typhoon',{t:'把賑災款轉進黨庫',h:BLK,f:()=>{dirt(6000,20);return '災民領到的泡麵少了一半，黨庫多了六千萬。'}});
+ add('drill',{t:'罵兩黨都是賣台集團',h:PRV,f:()=>{prov();return '藍綠立委難得一起開記者會，主題是你。'}});
+ add('housing',{t:'幫建商喬容積，收現金',h:BLK,f:()=>{dirt(4800,14);return '一紙公文，建案多蓋了八層。你多了一個裝滿現金的水果禮盒。'}});
+ add('chip',{t:'收廠商的「水權協調費」',h:BLK,f:i=>{dirt(5200,14);local(i.c,-4);return '工廠順利動工，農民沒水，你有五千兩百萬。'}});
+ add('egg',{t:'跟蛋商聯手囤貨，利潤對分',h:BLK,f:()=>{dirt(3200,12);return '蛋價又漲了三成，你笑得比蛋商還開心。'}});
+ add('pension',{t:'嗆退休團體：「你們就是米蟲」',h:PRV,f:()=>{prov();return '三千人包圍黨部，有人帶了雞蛋，有人帶的不是雞蛋。'}});
+ add('localrush',{t:'到樁腳地盤嗆聲：「黑道滾出選舉」',h:LCL,f:()=>{prov(1,16);return '台下掌聲很大，台下後排的人沒有鼓掌。'}});
+ add('debate',{t:'當場掀桌，點名兩黨背後的地方金主',h:'兩黨和地方勢力同時得罪光',f:()=>{prov(1,18);sup(1);return '辯論會中斷十五分鐘。你唸出的每一個名字，都有保全公司。'}});
+ Q.donor.opts[0].h='資金暴增，他黨揭發的機率大增';const d0=Q.donor.opts[0].f,m0=Q.money.opts[1].f;
+ Q.donor.opts[0].f=i=>{G.dirty=(G.dirty||0)+1;return d0(i)};Q.money.opts[1].f=i=>{G.dirty=(G.dirty||0)+1;return m0(i)};
+ for(const k of ['localrush','eve']){const o=Q[k].opts.find(x=>x.t==='動員樁腳買票'),f0=o.f;o.f=i=>{G.dirty=(G.dirty||0)+1;return f0(i)};o.h='票立刻變多，但當選了也可能被定罪入獄'}}
+Object.assign(Q,{
+  accuse:{k:'他黨揭發',re:1,pre:()=>{const s=S();s.legal+=20;s.img-=8;sup(-1.6);G.flags.acc=G.t},text:i=>`${ON(i.o)}召開記者會，搬出一整箱${PN()}的黑錢帳冊：「${LD()}，你收的每一筆我們都有。」檢方當天立案。`,opts:[
+    {t:'誠實交代，把錢吐出來',h:'罪嫌大減，支持度受傷',f:()=>{const s=S();s.legal-=30;s.fund=Math.max(300,s.fund-4000);sup(-2);G.dirty=Math.max(0,(G.dirty||0)-2);return '你把錢退了，鞠躬九十度。檢方說會「納入考量」。'}},
+    {t:'推給會計，丟卒保車',h:'一半機率有用',f:()=>{const s=S();s.org-=4;if(chance(.5)){s.legal-=14;return '會計扛了下來。他的家人搬進了新房子。'}s.legal+=10;return '會計轉作汙點證人，交出了錄音。'}},
+    {t:'否認到底，繼續收',h:'錢照拿，離定罪更近',r:1,f:()=>{dirt(3000,12);S().heat+=6;return '「沒有就是沒有。」說完，你又收了一箱。'}}]},
+  verdict:{k:'法院宣判',re:1,pre:()=>{G.flags.ver=G.t},text:()=>`${LD()}涉貪案今天宣判。法院外擠滿轉播車，檢方求處重刑。`,opts:[
+    {t:'當庭認罪，請求輕判',h:'入獄機率降低，形象重傷',f:()=>trial(.45)},
+    {t:'高喊政治迫害，拒絕認罪',h:'鐵粉更挺你，但法官臉很臭',r:1,f:()=>{sup(1.2);S().heat+=8;return trial(1.1)}},
+    {t:'連夜滅證、串供',h:'賭一把，被抓到就直接入獄',r:1,f:()=>{if(chance(.5)){end('jail');return ''}return trial(.35)}}]},
+  bullet:{k:'恐嚇',re:1,pre:()=>{G.flags.bul=1},text:()=>`黨部收到一個包裹，裡面是一顆子彈，和一張${LD()}的照片。警方研判與你得罪的地方勢力有關。`,opts:[
+    {t:'加派維安，低調一陣子',h:'遇刺風險大減',f:()=>{const s=S();s.heat-=22;G.prov=0;G.lcl=0;return '你穿上防彈背心，行程全部改成室內。'}},
+    {t:'報警處理，行程照常',h:'',f:()=>{S().heat-=6;S().fame+=3;return '警方派了兩個人跟著你，其中一個一直在滑手機。'}},
+    {t:'開直播嗆：「有種當面來」',h:'聲勢暴漲，遇刺風險暴增',r:1,f:()=>{prov(1,22);sup(1.5);say(`${LD()}直播嗆聲：「有種當面來」`,1);return '直播破百萬人觀看。其中一個人，正在記下你明天的行程。'}}]}});
+function trial(m){const s=S(),p=clamp((.32+.08*(G.dirty||0)+(s.legal-60)/110)*m,.1,.95);
+  if(chance(p)){end('jail');return ''}
+  s.legal-=30;s.img-=m<.5?16:4;sup(m<.5?-2.5:.5);say(`${LD()}涉貪案一審無罪，檢方上訴`,1);return '法官認為證據不足，當庭釋放。檢方立刻上訴，這件事還沒完。'}
+{const s0=Q.shot.opts[0],f0=s0.f;s0.f=i=>{const n=(G.prov||0)+(G.lcl||0);if((G.lcl||0)>=2&&n>=5&&chance(clamp(.35+.05*n,.5,.85))){end('shot');return ''}const r=f0(i);if(n>=3)G.flags.sht=G.t;return r};
+ const r0=reaction;reaction=function(){const s=S(),d=G.dirty||0,n=(G.prov||0)+(G.lcl||0),fl=G.flags,gap=(k,x)=>fl[k]==null||G.t-fl[k]>=x;
+  if(d>=3&&s.legal>=60&&gap('ver',4)&&chance(.75))return{id:'verdict'};
+  if(d>0&&gap('acc',2)&&chance(Math.min(.8,.2+.17*d)))return{id:'accuse',o:pick(['blue','green'])};
+  if((G.lcl||0)>=2&&n>=3&&!fl.bul)return{id:'bullet'};
+  if((G.lcl||0)>=2&&n>=5&&s.heat>=50&&gap('sht',3)&&chance(Math.min(.65,.08*n)))return{id:'shot'};
+  return r0()}}
+/* 刪掉的結局：舊存檔換成最接近的結局 */
+{const l0=loadSave,M={void:'jail',detained:'jail',bankrupt:'third'};loadSave=function(){const s=l0();if(s&&M[s.ending])s.ending=M[s.ending];return s}}
+
+/* ---------- 東亞霸主：遊戲中成就，不結算 ---------- */
+const HGB={hi:2.6,us:2.2,cn:7};
+const hegeSize=()=>ALLN.reduce((t,k)=>t+(G.R.nat[k]?.own?(NAT[k].sz||1):0),0);
+const hegeOK=()=>{const R=G.R;return !R.hege&&!R.war&&R.conq.length>=3&&hegeSize()>=1};
+function hegeGet(cb){
+  const R=G.R;R.hege=1;rf({pop:16,mil:10,eco:6,debt:-15});rsay('台灣登上東亞霸主之位，各國重新評估對台戰略',1);R.hist.push({t:R.t,k:'成就',c:'東亞霸主',d:0});
+  try{const e=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]');if(!e.includes('hegemon')){e.push('hegemon');localStorage.setItem('tw3p-ends2',JSON.stringify(e))}}catch(_){}
+  save();renderRule();bgmFor('hegemon','good');
+  playUnlock([2,'hegemon'],{head:'👑 成就解鎖 👑',sub:'遊戲繼續',note:'偷襲珍珠港、攻打美國、反攻大陸的勝算大幅提升，各國不敢再替他們出兵',cb:()=>{bgmStop();cb()}});
+}
+{const r0=rRun;rRun=function(){if(G.phase==='rule'){natFix();if(hegeOK()&&!rChk())return hegeGet(rRun)}return r0()}}
 
 const ro=new ResizeObserver(()=>chartSVG($('#chart')));ro.observe(document.body);
 addEventListener('keydown',e=>{
