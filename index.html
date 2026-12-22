@@ -741,6 +741,16 @@ button:not(:disabled):active{transform:translateY(1px) scale(.975)}
 @media(prefers-reduced-motion:reduce){.phb.fly .ph-f,.phb.hit .ph-x{animation:none}}
 @media(max-width:900px){.rule .cinfo{order:2;margin:0 12px 12px}}
 .ea .sel{stroke-width:2;stroke-dasharray:5 3}
+/* ===== 佔領後培養／國際譴責 ===== */
+.dvb{display:grid;gap:6px;margin:8px 0}.dvb button{text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:inherit;cursor:pointer;line-height:1.35}
+.dvb button:hover:not(:disabled){border-color:var(--red)}.dvb button:disabled{opacity:.5;cursor:default}.dvb b{display:block;font-size:15px}.dvb small{font-size:12.5px;opacity:.85}.dvb em{font-style:normal;color:#e0a100}
+.dva .dvb button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}.dva .dvb button:hover{border-color:#ffde59;background:rgba(255,255,255,.15)}.dva .go{width:100%}
+.dvp{color:#11803f!important;font-weight:900}.dva .dvp{color:#7dffa8!important}.dvl{color:#e0a100;letter-spacing:3px}.dvm{color:#11803f!important;font-weight:700}
+.ea .nb{stroke:#ffb000;stroke-width:2.5;animation:pulse 1.2s ease-in-out infinite}.ea .isl.nb .hit{fill:rgba(255,176,0,.18);stroke:#ffb000;stroke-width:2;vector-effect:non-scaling-stroke}
+.cnd-h{display:flex;justify-content:space-between;gap:10px;background:#1b5fa8;color:#fff;padding:10px 20px;font-weight:900}
+.cnd h2{color:#ff5b5b}.cnd ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.cnd li{display:flex;gap:10px;background:rgba(255,255,255,.07);border-left:5px solid var(--c);border-radius:6px;padding:7px 12px;font-size:15px;animation:rise .35s both}.cnd li b{flex:none;min-width:4.2em}
+.cnd-e{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.cnd-e span{background:#5a1218;color:#ffc9c9;border-radius:12px;padding:3px 10px;font-size:13px;font-weight:700}.imp .cnd-w{color:#ffde59;font-weight:900;font-size:16px}.cnd .go{width:100%}
+@media(prefers-reduced-motion:reduce){.cnd li,.ea .nb{animation:none}}
 @media(max-width:1180px){.pl{width:236px}.pr{width:370px}.mapw{left:256px;right:390px}.src{right:396px}}
 @media(max-width:900px){
   .stage{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;padding-bottom:0}
@@ -1717,7 +1727,7 @@ function natFix(){const R=G.R;if(!R?.nat)return;
   if(!R.mv){for(const k in MIL0)if(R.nat[k]&&!R.nat[k].own)R.nat[k].mil=Math.max(1,R.nat[k].mil*NAT[k].mil/MIL0[k]);R.st.mil+=6;R.mv=2}
   for(const k of ALLN)if(!R.nat[k])R.nat[k]={mil:NAT[k].mil,eco:NAT[k].eco,rel:NAT[k].rel,own:0};
   if(R.nat.us.own)R.nat.hi.own=1}
-const occ=()=>ALLN.reduce((a,k)=>a+(G.R.nat[k]?.own?(NAT[k].sz||1):0),0);
+const occ=()=>ALLN.reduce((a,k)=>a+(G.R.nat[k]?.own?(NAT[k].sz||1)*Math.max(.25,1-.25*(G.R.nat[k].dev?.civ||0)):0),0);
 // k 被攻打時，j 是否有同盟義務
 const bound=(k,j)=>NAT[k].x?NAT[k].pact.includes(j):!NAT[j].x&&NAT[k].bloc!=='N'&&NAT[j].bloc===NAT[k].bloc||k==='us'&&(j==='ca'||j==='au');
 const ELP=EA._p;
@@ -2028,16 +2038,21 @@ function rNewTurn(){const R=G.R,id=pickEv();R.used.push(id);R.queue=[{id},{id:'_
 function rReact(){
   const R=G.R,s=R.st,cn=R.nat.cn;
   if(cn.own||R.t<2||R.cool>0)return null;
-  const p=.015+Math.max(0,-cn.rel-40)/700+(cn.mil>s.mil*3?.02:0)+(R.nuke?.1:0)+(R.type==='comm'?-.015:0)+(R.thr||0)*.03;
-  return chance(p)?{id:'invade'}:null;
+  return chance(invP())?{id:'invade'}:null;
+}
+/* 每期共軍攻台機率：越常對外開戰、佔領越多，北京越有理由動手 */
+function invP(){
+  const R=G.R,s=R.st,cn=R.nat.cn;if(cn.own)return 0;
+  const p=.015+Math.max(0,-cn.rel-40)/700+(cn.mil>s.mil*3?.02:0)+(R.nuke?.1:0)+(R.type==='comm'?-.015:0)+(R.thr||0)*.03+R.wars*.04+ownN()*.05;
+  return clamp(p,.005,.5);
 }
 function rAdvance(){
   const R=G.R,s=R.st,ty=R.type&&TYPES[R.type];
   for(const p of R.slots)rf(POL[p].d);
   if(ty)for(const k in ty.rel)if(!R.nat[k].own)R.nat[k].rel=clamp(R.nat[k].rel+ty.rel[k]*1.5,-100,100);
   R.cyc=clamp(R.cyc*.6+rnd(-1.3,1),-2.5,2);                       // 全球景氣循環
-  s.eco+=1+s.tech/110+(s.energy-35)/80-s.debt/80-s.aging/110+R.cyc+rnd(-1.2,1)-s.mil*.015-occ()*.8; // 軍費排擠、占領區維穩
-  s.debt+=.3+s.mil*.01+s.aging/120+occ()*1.5-(s.eco>45?.8:0);
+  s.eco+=1+s.tech/110+(s.energy-35)/80-s.debt/80-s.aging/110+R.cyc+rnd(-1.2,1)-s.mil*.015-occ()*.4; // 軍費排擠、占領區維穩
+  s.debt+=.3+s.mil*.01+s.aging/120+occ()*.3-(s.eco>45?.8:0);
   s.tech+=-.8+s.eco/160;                                           // 技術折舊
   s.mil*=.97;                                                       // 裝備老化
   s.intl+=(15-s.intl)*.07+avgRel()/70;
@@ -2060,13 +2075,13 @@ function rChk(){
   const R=G.R,s=R.st;
   if(s.eco<4||s.debt>=100){end2('collapse');return true}
   if(R.type==='milit'&&s.pop<10||s.pop<5){end2('coup');return true}
-  if(R.wars>=3&&avgRel()<-50){end2('ww3');return true}
+  if(R.wars>=5&&avgRel()<-65){end2('ww3');return true}
   return false;
 }
 function rFinal(){
   const R=G.R,s=R.st,ty=R.type,rest=CORE.map(k=>R.nat[k]).filter(n=>!n.own),mr=rest.length?Math.min(...rest.map(n=>n.rel)):0;
   let id='ordinary';
-  if(R.conq.length>=3&&occ()>=2.4)id='hegemon';else if(ty==='comm')id='red';
+  if(R.conq.length>=3&&ALLN.reduce((t,k)=>t+(R.nat[k]?.own?(NAT[k].sz||1):0),0)>=2.4)id='hegemon';else if(ty==='comm')id='red';
   else if(ty==='tech'&&s.tech>=85)id='techtopia';else if(ty==='demo'&&s.intl>=50&&s.pop>=52)id='beacon';
   else if(ty==='neut'&&mr>=-25&&!R.wars)id='swiss';else if(ty==='trade'&&s.eco>=62)id='empire';else if(ty==='milit')id='garrison';
   else if(R.unOK&&s.intl>=55)id='un';
@@ -2130,6 +2145,8 @@ function warSides(W){
   const R=G.R,s=R.st,n=R.nat[W.k],N=NAT[W.k];
   const usm=W.k==='us'&&R.nat.hi?.own,fw=N.x||usm?.18:.28; // 新國家較好打；拿下夏威夷後有前進基地
   let A=s.mil*morF()*supF()*(W.def?1.35:N.x?1.1:usm?1.6:.62),B=n.mil*(W.def?.55:usm?1:N.land);
+  if(W.def)A*=1+defBonus();
+  if(!W.def)A*=1+adjBonus(W.k).v; // 周圍佔領地的培養成果
   for(const a of W.ally)A+=R.nat[a].mil*(a==='us'?.38:.28);
   for(const b of W.foe)B+=R.nat[b].mil*(b==='us'?fw+.1:fw);
   return{A,B};
@@ -2170,13 +2187,13 @@ function startWar(k,o){
   if(o.brk)R.war.log.unshift('談判破局，解放軍已搶灘西部海岸，國軍陷入被動。');
   R.warT=R.t;R.wars+=o.def?0:1;R.wear++;R.sel=null;
   R.war.log.unshift(o.def?`解放軍登陸部隊逼近西部海岸。`:`國軍對${N.n}發動攻勢，第一波艦隊出港。`);
-  if(o.def){rsay('解放軍發動登陸作戰，台海戰爭爆發',1);rf({pop:6})}else{rsay(`台灣對${N.n}宣戰`,1);rf({intl:-6},allRel(-6))}
+  if(o.def){rsay('解放軍發動登陸作戰，台海戰爭爆發',1);rf({pop:6});if(defBonus()>0)R.war.log.unshift(`佔領地的駐軍與實戰經驗投入防線，台灣守備戰力 +${pct(defBonus())}。`)}else{rsay(`台灣對${N.n}宣戰`,1);rf({intl:-6},allRel(-6));R.war.cl=condemn(k)}
   R.nat[k].rel=-100;if(N.sub)R.nat[N.sub].rel=-100;
-  save();renderRule();evFit(o.def?['cn','tw']:['tw',k],k==='us'||k==='hi'?1.25:1.7);
-  const [x1,y1]=o.def?ELP.cn:ELP.tw,[x2,y2]=o.def?ELP.tw:ELP[k],g=$('#wfx');
+  save();renderRule();evFit(o.def?['cn','tw']:[adjBonus(k).src.sort((a,b)=>devGive(b)-devGive(a))[0]||'tw',k],k==='us'||k==='hi'?1.25:1.7);
+  const fr=o.def?null:adjBonus(k).src.sort((a,b)=>devGive(b)-devGive(a))[0],[x1,y1]=o.def?ELP.cn:ELP[fr||'tw'],[x2,y2]=o.def?ELP.tw:ELP[k],g=$('#wfx');
   const far=Math.hypot(x2-x1,y2-y1);
   if(g)g.innerHTML=`<path class="wl" d="M${x1},${y1} Q${(x1+x2)/2},${Math.min(y1,y2)-Math.min(420,far*.22)} ${x2},${y2}"/><g transform="translate(${x2} ${y2})"><g class="wsc">${[0,1,2].map(i=>`<circle class="bm" cx="${rnd(-26,26)}" cy="${rnd(-20,20)}" r="16" style="animation-delay:${i*.3}s"/>`).join('')}<text y="-34" text-anchor="middle" class="wt">交戰中</text></g></g>`;
-  setTimeout(showWar,RM.matches?0:1800);
+  setTimeout(o.def?showWar:()=>condShow(showWar),RM.matches?0:1800);
 }
 const WEV=[
   [.12,'颱風來襲，雙方攻勢停擺。',W=>W.d*=.3],
@@ -2226,20 +2243,20 @@ function warRound(tac){
     }else if(!W.def&&k==='vn'&&j==='cn'&&m.rel<10&&chance(.3)){W.foe.push(j);log.push('中國以「維護地區穩定」為名介入越南戰場。')}
   }
   if(!W.def){if(['jp','kr','ph'].includes(k)&&!W.foe.includes('us')&&!R.nat.us.own&&chance(.45)){W.foe.push('us');log.push('美國第七艦隊轉向，宣布協防盟國。')}
-    rf({intl:-2,eco:-1.5},allRel(-3));log.push('國際制裁加重，出口受阻。');}
+    rf(adjBonus(k).v>=.3||N.x?{intl:-1,eco:-.7}:{intl:-2,eco:-1.5},allRel(N.x?-1.5:-3));log.push('國際制裁加重，出口受阻。');}
   else if(W.ally.length===0&&W.r>=2&&chance(.3)){log.push('盟友仍在「評估情勢」，國軍孤軍奮戰。')}
   if(k==='hi'&&W.r%2===0){const u=R.nat.us;n.mil+=u.mil*.05;u.mil*=.97;log.push('美國本土的增援艦隊抵達夏威夷。')}
   // 戰況
   const {A,B}=warSides(W),tm=[1.35,.85][tac]||1,vr=[1.3,.7][tac]||1;
   W.d=(A/(A+B)-.5)*85*tm+rn()*20*vr;
-  const mo=!W.def&&(N.x||k==='us');W.d*=mo?1.3:.8;if(mo&&W.f>10)W.d+=W.f*.16; // 攻勢動能：過了中線守軍加速崩潰
+  const adj=W.def?0:adjBonus(k).v,mo=!W.def&&(N.x||k==='us'||adj>=.3);W.d*=mo?1.3:.8;if(mo&&W.f>10)W.d+=W.f*.16; // 攻勢動能：過了中線守軍加速崩潰
                                                // 戰爭摩擦：推進遠比想像困難
   for(const e of WEV)if(chance(e[0])){log.push(e[1]);e[2](W);break}
   if(Math.abs(W.d)<6)log.push('雙方陷入僵持，前線寸土未進。');
   W.f=clamp(W.f+W.d,-100,100);
   // 消耗
   s.mil=Math.max(1,s.mil-B*.045*(tac===0?1.3:.8));n.mil=Math.max(1,n.mil-A*.045*(tac===0?1.2:.8));
-  rf(W.def?{eco:-1.2,debt:1.2,pop:W.d<0?-2:1,energy:-1}:{eco:-2.5,debt:3,pop:W.d<0?-3:-1,energy:-1.5});
+  rf(W.def?{eco:-1.2,debt:1.2,pop:W.d<0?-2:1,energy:-1}:mo?{eco:-1.2,debt:1.8,pop:W.d<0?-2:-.5,energy:-1}:{eco:-2.5,debt:3,pop:W.d<0?-3:-1,energy:-1.5});
   W.log.unshift(...log.reverse().map(x=>`第 ${W.r} 回合：${x}`));W.log.length=Math.min(W.log.length,12);
   // 核威懾
   if(!W.def&&N.nk&&W.f>=50&&!W.nkq&&chance(.5)){W.nkq=1;W.st='nk';save();return showWar()}
@@ -2270,8 +2287,8 @@ function warEnd(r){
         for(const j in R.nat)if(j!=='hi'&&!R.nat[j].own)R.nat[j].rel=clamp(R.nat[j].rel-10,-100,100);
         rsay('國軍占領夏威夷，美國西岸進入緊急狀態',1);W.sum='珍珠港升起了台灣的旗幟，美國太平洋艦隊退守聖地牙哥。通往美國本土的航道打開了：下一個半年起，可以對美國本土宣戰。';
       }else if(k==='us'){R.conq.push(k);n.own=1;R.war=null;save();return end2('superpower')}
-      else{R.conq.push(k);n.own=1;rf({eco:n.eco*.12,intl:-10,pop:R.wars===1?5:-3});
-      for(const j in R.nat)if(j!==k&&!R.nat[j].own)R.nat[j].rel=clamp(R.nat[j].rel-(j==='us'?10:15),-100,100);
+      else{R.conq.push(k);n.own=1;rf({eco:3+n.eco*.2,debt:-5-n.eco*.08,intl:-10,mil:3+Math.min(6,n.mil*.12),pop:R.wars===1?8:5});
+      for(const j in R.nat)if(j!==k&&!R.nat[j].own)R.nat[j].rel=clamp(R.nat[j].rel-(N.x?7:j==='us'?10:15),-100,100);
       rsay(`國軍攻克${N.n}！亞太版圖改寫`);W.sum=`${N.n}納入台灣版圖。但占領需要駐軍、維穩與重建，各國開始把台灣當成威脅。`}
     }else if(r==='lose'){
       if(k==='kp'&&W.foe.includes('cn')||k==='cn'||W.foe.includes('cn')&&chance(.6)){R.lastWar={att:1,r:W.r,ally:W.ally.length,via:k==='kp'?'kp':null};R.war=null;save();return end2(k==='kp'?'kpgrace':'fallen')}
@@ -2305,7 +2322,7 @@ function showWar(){
   [0,1,2].forEach(i=>{const b=$('#wt'+i);if(b)b.onclick=()=>warRound(i)});
   if($('#wnk0'))$('#wnk0').onclick=()=>nkChoice(0);if($('#wnk1'))$('#wnk1').onclick=()=>nkChoice(1);
   if($('#wend3'))$('#wend3').onclick=()=>{R.war=null;f.hidden=true;f.innerHTML='';save();end2('ww3')};
-  if($('#wend'))$('#wend').onclick=()=>{bgmStop();R.war=null;EV=null;f.hidden=true;f.innerHTML='';save();if(!rChk())rRun()};
+  if($('#wend'))$('#wend').onclick=()=>{bgmStop();const wk=W.res==='win'&&!W.def&&R.nat[W.k].own?W.k:null;R.war=null;EV=null;f.hidden=true;f.innerHTML='';save();const go=()=>{if(!rChk())rRun()};if(wk){renderRule();devAsk(wk,go)}else go()};
   setTimeout(()=>f.querySelector('.wbtn button')?.focus({preventScroll:true}),50);
 }
 const f$hide=()=>{const f=$('#flash');f.hidden=true;f.innerHTML=''};
@@ -2343,7 +2360,7 @@ function eaSVG(o={}){
   natFix();
   const R=G.R,uni=o.uni,UC={cn:'#de2910',jp:'#bc002d'},ucol=uni&&(UC[uni]||NAT[uni].a),fillN=k=>{if(uni&&(k===uni||NAT[k].sub===uni))return ucol;const n=R?.nat[k];return !n?'#c9c5bc':n.own?'url(#hatch)':relCol(n.rel)};
   const vb=o.click?[0,0,...EA._s]:o.wide?EA._vw:EA._vr,[W,H]=EA._s,F=260;
-  const at=k=>o.click?` tabindex="0" role="button" aria-label="${NAT[k].n}${R?.nat[k].own?'，已佔領':''}"`:'',sc=k=>`${o.click?' ck':''}${o.click&&R&&R.sel===k?' sel':''}`;
+  const at=k=>o.click?` tabindex="0" role="button" aria-label="${NAT[k].n}${R?.nat[k].own?'，已佔領':''}"`:'',sc=k=>`${o.click?' ck':''}${o.click&&R&&R.sel===k?' sel':o.click&&R?.sel&&R.nat[R.sel]?.own&&!R.nat[k].own&&NBR[R.sel].includes(k)?' nb':''}`;
   let s=`<svg class="ea" viewBox="${vb.join(' ')}" preserveAspectRatio="${o.click?'xMidYMid slice':'xMidYMid meet'}" data-lod="${o.click?1:o.wide?0:2}" style="--u:${(vb[2]/620).toFixed(3)}" role="group" aria-label="亞太局勢地圖"><defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${G.party.color}"/><line x1="0" y1="0" x2="0" y2="12" stroke="rgba(0,0,0,.35)" stroke-width="5"/></pattern>
     ${[['l',1,0,0,0],['r',0,0,1,0],['t',0,1,0,0],['b',0,0,0,1]].map(g=>`<linearGradient id="ef${g[0]}" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"><stop class="efs" offset="0" stop-opacity="0"/><stop class="efs" offset=".45" stop-opacity=".55"/><stop class="efs" offset=".95" stop-opacity="1"/></linearGradient>`).join('')}</defs>
     <text x="${EA._p.oc[0]}" y="${EA._p.oc[1]}" text-anchor="middle" class="oc">太 平 洋</text><path class="bgc" d="${EA._bg}"/>`;
@@ -2396,9 +2413,9 @@ function renderRule(){natFix();
   if(sel){const n=R.nat[sel],N=NAT[sel],busy=R.warT===R.t||!!R.res||!!R.war||RQ[R.queue[0]?.id]?.k==='台海危機';
     let od=0,L=null;if(!n.own){od=warOdds(sel,0);L=likelyJoin(sel,0)}
     card=`<div class="fl cinfo"><button class="x" id="cx" aria-label="關閉">×</button><h3>${N.n}${n.own?'（已佔領）':''}</h3>
-      ${n.own?'<p>這裡已經插上你的旗幟。占領區每期都要付出維穩成本。</p>'+(sel==='hi'?'<p>太平洋艦隊的母港在你手上，現在可以直接攻打美國本土。</p><button class="war" id="tous">前往美國本土 →</button>':''):`<p>軍力 <b style="color:var(--ink)">${Math.round(n.mil)}</b>（台灣 ${Math.round(s.mil)}）${N.gr?`・2026 全球第 ${N.gr} 名`:''}・經濟 ${Math.round(n.eco)}${N.nk?'・<b style="color:var(--red)">擁核</b>':''}</p>
+      ${n.own?'<p>這裡已經插上你的旗幟。占領區每期都要付出維穩成本。</p>'+(sel==='hi'?'<p>太平洋艦隊的母港在你手上，現在可以直接攻打美國本土。</p><button class="war" id="tous">前往美國本土 →</button>':'')+devCard(sel):`<p>軍力 <b style="color:var(--ink)">${Math.round(n.mil)}</b>（台灣 ${Math.round(s.mil)}）${N.gr?`・2026 全球第 ${N.gr} 名`:''}・經濟 ${Math.round(n.eco)}${N.nk?'・<b style="color:var(--red)">擁核</b>':''}</p>
       <p>對台印象：<b style="color:var(--ink)">${relWord(n.rel)}</b>（${Math.round(n.rel)}）・對台戒備：<b style="color:${(R.thr||0)>=1?'var(--red)':'var(--ink)'}">${thrWord((R.thr||threat())*(sel==='cn'?1.3:['jp','kr','ph','vn'].includes(sel)?1:NAT[sel].x?.4:.6))}</b></p><div class="rm"><i style="left:${(n.rel+100)/2}%"></i></div>
-      <p>勝算評估：<b style="color:${od<.25?'var(--red)':'var(--ink)'}">${oddsWord(od)}</b>（約 ${Math.round(od*100)}%）${L.them.length?`<br><small>可能介入：${L.them.map(j=>NAT[j].n).join('、')}</small>`:''}</p>
+      <p>勝算評估：<b style="color:${od<.25?'var(--red)':'var(--ink)'}">${oddsWord(od)}</b>（約 ${Math.round(od*100)}%）${adjBonus(sel).v?`<br><small class="dvp">周圍佔領地加成 +${pct(adjBonus(sel).v)}（${adjBonus(sel).src.map(j=>NAT[j].n).join('、')}）</small>`:''}${L.them.length?`<br><small>可能介入：${L.them.map(j=>NAT[j].n).join('、')}</small>`:''}</p>
       ${sel==='us'&&!R.nat.hi.own?'<p class="lockp">🔒 台灣打不到美國本土：太平洋艦隊擋在中間。必須先從夏威夷下手。</p><button class="war" id="tohi">第一階段：前往夏威夷 →</button>':`<button class="war" id="war" ${busy?'disabled':''}>${sel==='hi'?'偷襲珍珠港':sel==='us'?'第二階段：攻打美國本土':'宣戰'}</button>`}<small class="wh">${busy?(R.warT===R.t?'這半年已經打過仗了。':'先處理完眼前的事。'):'渡海作戰本來就難，強國還會拉盟友參戰。後果自負。'}</small>`}</div>`}
   $('#app').innerHTML=`<div class="stage rule">
   <header class="top"><div class="in">${emb(p,44)}
@@ -2410,7 +2427,7 @@ function renderRule(){natFix();
   </div><div class="prog"><i style="width:${R.t/16*100}%"></i></div></header>
   <div class="mapw" id="mapw">${eaSVG({click:1})}</div>
   <aside class="pl">
-    <div class="fl"><div class="supv"><small>綜合國力</small><div class="n"><b>${r1(power())}</b></div><div class="opps"><span style="--c:${p.color}">景氣 ${R.cyc>.6?'繁榮':R.cyc<-.6?'衰退':'持平'}</span><span style="--c:#888">征服 ${R.conq.length} 國</span><span style="--c:${(R.thr||0)>=1?'#d10f1f':'#888'}">周邊戒備 ${thrWord(R.thr||threat())}</span></div></div>
+    <div class="fl"><div class="supv"><small>綜合國力</small><div class="n"><b>${r1(power())}</b></div><div class="opps"><span style="--c:${p.color}">景氣 ${R.cyc>.6?'繁榮':R.cyc<-.6?'衰退':'持平'}</span><span style="--c:#888">征服 ${R.conq.length} 國</span>${R.cond?`<span style="--c:#d10f1f">國際譴責 ${R.cond} 次</span>`:''}${R.nat.cn.own?'':`<span style="--c:${invP()>=.12?'#d10f1f':'#888'}">共軍攻台風險 ${invW(invP())}</span>`}${defBonus()?`<span style="--c:#11803f">台海守備 +${pct(defBonus())}</span>`:''}<span style="--c:${(R.thr||0)>=1?'#d10f1f':'#888'}">周邊戒備 ${thrWord(R.thr||threat())}</span></div></div>
       <div class="bars">${SK.map(bar).join('')}</div><div class="xbars">${XK.map(xbar).join('')}</div></div>
     <div class="fl"><h3 style="font-size:15px;font-weight:900;margin:0 0 6px">國家路線</h3>${ty?`<span class="typeb" style="--c:${ty.c}">${ty.n}</span>`:'<span class="typeb none">尚未成形</span>'}
       <div class="slots">${[0,1,2].map(i=>{const q=R.slots[i];return q?`<div class="slot on" style="--c:${TYPES[POL[q].ty].c}">${POL[q].n}</div>`:'<div class="slot">空國策槽</div>'}).join('')}</div>
@@ -3074,6 +3091,59 @@ function pearl(){
       $('#fgo').onclick=()=>{f.hidden=true;f.innerHTML='';rsay(x.fair?'台灣對美國正式宣戰，艦隊駛向夏威夷':ok?'台灣偷襲珍珠港，美國太平洋艦隊重創':'台灣偷襲珍珠港失敗，美國全面動員',1);startWar('hi',{f:fr})}},RM.matches?0:x.fair?900:2300)};
   setTimeout(()=>f.querySelector('[data-ph]')?.focus({preventScroll:true}),60);
 }
+
+/* ---------- 佔領後培養：前進基地／當地部隊／民心建設，加成攻打周圍國家 ---------- */
+const NBR=(()=>{const m={},L='jp:kr,kp,ru,hi|kr:kp,cn|kp:cn,ru|ru:cn,mn,kz|mn:cn,kz|kz:cn,pk|in:pk,np,bd,mm,lk,cn|np:cn,bd|bd:mm|mm:th,la,cn|th:la,kh,my|la:kh,vn,cn|kh:vn|vn:cn,ph|my:sg,id,ph|sg:id|id:pg,au,ph|pg:au|au:nz|hi:us,ca,mx|us:ca,mx';
+  for(const k of ALLN)m[k]=[];for(const p of L.split('|')){const [a,b]=p.split(':');for(const j of b.split(',')){m[a].push(j);m[j].push(a)}}return m})();
+const DEV={
+  base:{n:'前進軍事基地',i:'🛫',a:.3,h:'周圍國家攻勢 +30%。要花錢，鄰國更緊張。台海守備 +10%。',f:(k,n)=>{rf({debt:2},Object.fromEntries(NBR[k].map(j=>[j,-6])));return `${NAT[k].n}的跑道連夜擴建，補給線縮短了一大半。`}},
+  troop:{n:'徵召當地部隊',i:'🪖',a:.18,h:'周圍國家攻勢 +18%，台灣軍力立刻提升。國際觀感變差。台海守備 +15%。',f:(k,n)=>{G.R.st.mil+=Math.min(8,1.5+n.mil*.12);rf({intl:-3,pop:-1});return `${NAT[k].n}的第一批部隊完成整編，臂章換成了台灣旗。`}},
+  civ:{n:'民心建設',i:'🏫',a:.1,h:'周圍國家攻勢 +10%，維穩成本 −25%，經濟、民心、國際地位小升。台海守備 +5%。',f:(k,n)=>{rf({debt:.5,eco:2,intl:3,pop:2});return `學校、醫院和手搖飲店一起開張，${NAT[k].n}街頭的抗議少了。`}}};
+const DEVMAX=3,devOf=n=>n.dev||(n.dev={base:0,troop:0,civ:0}),devLv=n=>{const d=devOf(n);return d.base+d.troop+d.civ};
+const devGive=k=>{const d=devOf(G.R.nat[k]);return .1+d.base*DEV.base.a+d.troop*DEV.troop.a+d.civ*DEV.civ.a};
+/* 攻打 k 時，來自周圍佔領地的加成（最多 +100%） */
+function adjBonus(k){const src=(NBR[k]||[]).filter(j=>G.R.nat[j]?.own);return{v:Math.min(1,src.reduce((a,j)=>a+devGive(j),0)),src}}
+/* 台海守備加成：實戰經驗＋佔領地駐軍（最多 +120%） */
+const ownN=()=>ALLN.filter(k=>k!=='cn'&&G.R.nat[k]?.own).length;
+function defBonus(){const R=G.R;return Math.min(1.2,R.wars*.06+ALLN.reduce((a,k)=>{const n=R.nat[k];if(!n?.own||k==='cn')return a;const d=devOf(n);return a+.2+d.base*.1+d.troop*.15+d.civ*.05},0))}
+const invW=p=>p<.06?'低':p<.12?'中':p<.22?'高':'極高';
+const pct=v=>Math.round(v*100)+'%';
+function devDo(k,t){const R=G.R,n=R.nat[k];if(!n.own||devLv(n)>=DEVMAX||n.devT===R.t)return'';devOf(n)[t]++;n.devT=R.t;const m=DEV[t].f(k,n);fixR();rsay(`台灣在${NAT[k].n}推動「${DEV[t].n}」`);save();return m}
+const devBtns=(k,d)=>`<div class="dvb">${Object.entries(DEV).map(([t,v])=>`<button data-dev="${t}" ${d?'disabled':''}><b>${v.i} ${v.n}${devOf(G.R.nat[k])[t]?` <em>Lv.${devOf(G.R.nat[k])[t]}</em>`:''}</b><small>${v.h}</small></button>`).join('')}</div>`;
+/* 國家卡片（已佔領） */
+function devCard(k){
+  const R=G.R,n=R.nat[k],lv=devLv(n),done=n.devT===R.t,nb=NBR[k].filter(j=>!R.nat[j].own);
+  return `<div class="dvc"><p><b style="color:var(--ink)">佔領地培養</b>　<span class="dvl">${'●'.repeat(lv)}${'○'.repeat(DEVMAX-lv)}</span></p><p>${nb.length?`攻打周圍國家的攻勢加成：<b class="dvp">+${pct(Math.min(1,devGive(k)))}</b><br><small>${nb.map(j=>NAT[j].n).join('、')}</small>`:'周圍國家都已經拿下了。'}</p>
+    ${lv>=DEVMAX?'<p>培養完成，已達上限。</p>':devBtns(k,done||!!R.war)+(done?'<small>這半年已經培養過了，下一個半年再來。</small>':'')}</div>`}
+/* 攻下後立刻選一項 */
+function devAsk(k,cb){
+  const f=$('#flash'),nb=NBR[k].filter(j=>!G.R.nat[j].own);f.onclick=null;
+  f.innerHTML=`<div class="imp dva" style="--a:${G.party.color};--b:${NAT[k].a}"><div class="imp-b"><i></i><i></i></div><div class="imp-c"><small>${NAT[k].n}・佔領後</small><h2>要怎麼培養這裡？</h2><p id="dvm">${nb.length?`成果會幫助攻打周圍國家：${nb.map(j=>NAT[j].n).join('、')}。`:'周圍已經沒有可以攻打的國家。'}每個佔領地最多培養 ${DEVMAX} 次，每半年一次。</p><div id="dvk">${devBtns(k,0)}<button class="go g" id="dvn">先不培養</button></div></div></div>`;
+  f.hidden=false;const end=()=>{f.hidden=true;f.innerHTML='';cb()};
+  $('#dvn').onclick=end;
+  $('#dvk').onclick=e=>{const b=e.target.closest('[data-dev]');if(!b)return;const m=devDo(k,b.dataset.dev);sfx('up');
+    $('#dvm').innerHTML=`${esc(m)}<br><b class="dvp">周圍國家攻勢加成 +${pct(Math.min(1,devGive(k)))}</b>`;$('#dvk').innerHTML='<button class="go" id="dvo">繼續</button>';$('#dvo').onclick=end;$('#dvo').focus()};
+  setTimeout(()=>f.querySelector('[data-dev]')?.focus({preventScroll:true}),50);
+}
+
+/* ---------- 國際強力譴責：每次主動開戰都會發生，越打越嚴重 ---------- */
+const CONDQ={us:'「這是不可接受的侵略行為，所有選項都在桌上。」',jp:'「深表遺憾，並提出最強烈的抗議。」',cn:'「严厉谴责台湾当局的军事冒险。」',kr:'「緊急召回駐台代表。」',in:'「我們呼籲克制，我們說第三次了。」',au:'「我們連夜取消了鳳梨訂單。」',ru:'「嗯……我們也很關切。」',ca:'「非常抱歉，但我們必須譴責你們。」',nz:'「令人心碎。羊也這麼覺得。」',sg:'「小國最怕的就是這種事。」',id:'「東協召開緊急會議，決議再開一次會。」',ph:'「我們已經在加固海岸線了。」',vn:'「強烈反對任何形式的侵略。」',my:'「立即停止一切軍事行動。」',th:'「免簽暫停。」',mx:'「我們離很遠，但還是要譴責。」',kp:'「搶我們的台詞。」'};
+const CONDL=[
+  {t:'國際強力譴責',d:'聯合國秘書長發表聲明，要求台灣立刻停火撤軍。',e:{intl:-3,eco:-.5},r:-2},
+  {t:'國際聯合制裁',d:'安理會緊急開會，多國凍結台灣海外資產、限制晶片設備出口。',e:{intl:-5,eco:-1.5,debt:1},r:-3},
+  {t:'國際公敵',d:'聯合國大會以壓倒性票數通過譴責決議，台灣護照在多數機場刷不過。',e:{intl:-7,eco:-2.5,debt:2},r:-4}];
+function condemn(k){
+  const R=G.R,i=Math.min(CONDL.length,R.wars)-1,c=CONDL[Math.max(0,i)];rf(c.e,allRel(c.r));R.nat[k].rel=-100;R.cond=(R.cond||0)+1;
+  rsay(`${c.t}：各國要求台灣停止攻打${NAT[k].n}`,1);return Math.max(0,i)}
+function condShow(cb){
+  const R=G.R,W=R.war;if(!W||W.r)return cb();const c=CONDL[W.cl||0],f=$('#flash'),N=NAT[W.k];f.onclick=null;
+  const q=Object.keys(CONDQ).filter(j=>j!==W.k&&j!==N.sub&&!R.nat[j].own).sort(()=>Math.random()-.5).slice(0,4);
+  f.innerHTML=`<div class="imp cnd"><div class="cnd-h"><span>聯合國緊急會議</span><b>第 ${R.wars} 次對外開戰</b></div><div class="imp-c"><small>台灣對${N.n}開戰</small><h2>${c.t}</h2><p>${c.d}</p>
+    <ul>${q.map((j,n)=>`<li style="animation-delay:${.25+n*.22}s;--c:${NAT[j].a}"><b>${NAT[j].n}</b><span>${CONDQ[j]}</span></li>`).join('')}</ul>
+    <div class="cnd-e"><span>國際地位下降</span><span>經濟受創</span><span>各國好感下降</span><span>共軍攻台風險：${invW(invP())}</span></div>${R.wars>=4?'<p class="cnd-w">⚠ 再打下去，世界大戰隨時會爆發。</p>':''}<button class="go" id="cno">不理會，繼續進攻</button></div></div>`;
+  f.hidden=false;sfx('extra');fxShake(5+3*(W.cl||0));$('#cno').onclick=()=>{f.innerHTML='';cb()};setTimeout(()=>$('#cno')?.focus({preventScroll:true}),50);
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('.cinfo [data-dev]');if(!b||b.disabled||!G?.R?.sel)return;const k=G.R.sel,m=devDo(k,b.dataset.dev);if(!m)return;sfx('up');renderRule();const t=$('.dvc');if(t)t.insertAdjacentHTML('afterbegin',`<p class="dvm">${esc(m)}</p>`)});
 
 const ro=new ResizeObserver(()=>chartSVG($('#chart')));ro.observe(document.body);
 addEventListener('keydown',e=>{
