@@ -13,6 +13,14 @@
 - **治國篇**：經濟、科技、軍力、國際地位等國力指標，政策組合決定國家路線，可在亞太大地圖上與 27 個國家外交或開戰；攻打美國要先偷襲珍珠港、拿下夏威夷
 - **多重結局**：27 種結局，依觸發機率分稀有度，還有隱藏的 BEST END
 
+## 語言
+
+封面左上角可切換繁體中文、English、日本語、简体中文。也可以直接分享指定語言的連結：
+
+- [English](https://magicmeijin-creator.github.io/taiwan-party-simulator/?lang=en)
+- [日本語](https://magicmeijin-creator.github.io/taiwan-party-simulator/?lang=ja)
+- [简体中文](https://magicmeijin-creator.github.io/taiwan-party-simulator/?lang=hans)
+
 ## 音樂
 
 遊戲內建原創合成配樂。各結局右下角的 🎵 可以換成你自己的音樂檔（只存在你的瀏覽器裡）。
