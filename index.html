@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台灣政黨選舉模擬器</title>
-<meta name="description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，30 種結局，免費線上玩。">
+<meta name="description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，31 種結局，免費線上玩。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="台灣政黨選舉模擬器">
 <meta property="og:title" content="台灣政黨選舉模擬器">
-<meta property="og:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，30 種結局，免費線上玩。">
+<meta property="og:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，31 種結局，免費線上玩。">
 <meta property="og:url" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/">
 <meta property="og:image" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/og.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="台灣政黨選舉模擬器">
-<meta name="twitter:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，30 種結局，免費線上玩。">
+<meta name="twitter:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，31 種結局，免費線上玩。">
 <meta name="twitter:image" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/og.png">
 <meta name="claude:search" content="台灣政黨選舉模擬器是一款台灣政治諷刺的選擇型遊戲：玩家在藍綠兩大黨之外創立新政黨，自選黨名、顏色與黨徽（預設圖案、上傳圖片或手繪）。主畫面是真實縣市邊界的台灣勢力地圖，從 2028 到 2031 年每兩個月跳出一道問題，共 24 題，例如被對手指控時要帶風向、澄清還是道歉，每個選擇都會即時改變支持度。途中有 2030 地方選舉逐縣市開票，最後挑戰 2032 總統大選，走向當選、敗選、入獄、遇刺等十二種結局。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1755,9 +1755,11 @@ const ENDS2={
   jpconq:{n:'被日本統一',st:'併合',tone:'jp',bad:1,d:'對日開戰慘敗，自衛隊登陸台灣。台灣成為日本的一個縣。'},
   conq:{n:'被外國吞併',st:'吞併',tone:'dark',bad:1,d:'對外開戰慘敗，台灣被戰勝國吞併。'},
   fallen:{n:'台海失守',st:'统一',tone:'red',bad:2,d:'防線崩潰，兩岸在一夜之間被「統一」。'},
+  kpgrace:{n:'將軍的恩情還不完',st:'统一',tone:'red',bad:2,d:'主動攻打北韓卻吃了敗仗，中國「抗台援朝」一路打到台北，北京與平壤發表聯合聲明。'},
   ww3:{n:'第三次世界大戰',st:'末日',tone:'bw',d:'一場接一場的戰爭，把整個東亞拖進了火海。沒有人是贏家。'}
 };
 // 好結局：台灣變得更好，或玩家贏得勝利；只有這些會播 good.mp3（40K 用國旗歌）
+const isFallen=()=>G.ending2==='fallen'||G.ending2==='kpgrace';
 const GOODEND=['techtopia','beacon','un','swiss','empire','hegemon','superpower','mainland'];
 const half=t=>`${2032+Math.floor((t+1)/2)} 年${t%2===0?'下':'上'}半年`;
 const RS=()=>G.R.st;
@@ -2272,7 +2274,7 @@ function warEnd(r){
       for(const j in R.nat)if(j!==k&&!R.nat[j].own)R.nat[j].rel=clamp(R.nat[j].rel-(j==='us'?10:15),-100,100);
       rsay(`國軍攻克${N.n}！亞太版圖改寫`);W.sum=`${N.n}納入台灣版圖。但占領需要駐軍、維穩與重建，各國開始把台灣當成威脅。`}
     }else if(r==='lose'){
-      if(k==='kp'&&W.foe.includes('cn')||k==='cn'||W.foe.includes('cn')&&chance(.6)){R.lastWar={att:1,r:W.r,ally:W.ally.length,via:k==='kp'?'kp':null};R.war=null;save();return end2('fallen')}
+      if(k==='kp'&&W.foe.includes('cn')||k==='cn'||W.foe.includes('cn')&&chance(.6)){R.lastWar={att:1,r:W.r,ally:W.ally.length,via:k==='kp'?'kp':null};R.war=null;save();return end2(k==='kp'?'kpgrace':'fallen')}
       const pc=k==='jp'?.6:k==='us'||k==='hi'?.5:0; // 只有日本、美國有能力跨海吞併台灣
       if(chance(pc)){R.lastWar={att:1,r:W.r,ally:W.ally.length,by:N.sub||k};R.war=null;save();return end2(k==='jp'?'jpconq':'conq')}
       s.mil*=.45;rf({pop:-14,eco:-8,debt:12,intl:-10});n.rel=-90;
@@ -2553,7 +2555,7 @@ function pttFallen(){
   return L.map(x=>({tag:x[0],id:x[1]==='cn'?pick(CNIDS):pick(IDS),tx:fillT(x[2]),tm:`05/20 ${String(20+(Math.random()*4|0))}:${String(Math.random()*60|0).padStart(2,'0')}`}));
 }
 function endPTT2(){
-  if(G.ending2==='fallen')return pttFallen();
+  if(isFallen())return pttFallen();
   if(['jpconq','conq'].includes(G.ending2))return cfgConq().ptt;
   const R=G.R,e=ENDS2[G.ending2],tone=e.tone,o=[];
   const L={win:['台灣站起來了','{L}總統 千古一帝','這屆政府我給一百分','歷史課本要改寫了','等著看下一任怎麼接'],dark:['這還是我認識的台灣嗎','言論自由呢？','早就說了吧','發言人快出來解釋'],bw:['……','太沉重了','願和平','一切都回不去了'],paper:['普普通通啦','至少沒亂來','下一位','中規中矩']}[tone];
@@ -2570,7 +2572,7 @@ function cfgFallen(){
   const tail='即日起，岛内原有政党一律依法解散，选举停止举行，境外网站全面屏蔽，“台湾同胞”将在新的治理安排下“共享祖国发展红利”。';
   const kp=w.via==='kp';
   return{red:1,long:1,mark:{bg:'#de2910',fg:'#ffde00',ch:'★'},mast:'号外',paper:'统一特刊',pname:'两岸统一',date:half(Math.min(R.t,15)),kick:kp?'中朝联合声明・北京　平壤同步发布　|　BAD END・最坏结局':'官方通稿・北京电　|　BAD END・最坏结局',
-    who:kp?'中朝联合声明':'祖国',title:kp?'台湾挑衅招致统一':'实现完全统一',st:'统一',tone:'red',
+    who:kp?'将军的恩情':'祖国',title:kp?'还不完':'实现完全统一',st:'统一',tone:'red',
     desc:kp?`中华人民共和国政府与朝鲜民主主义人民共和国政府今日发表联合声明：台湾当局无视半岛和平，主动对朝鲜发动军事挑衅，严重践踏国际关系准则。中朝双方依据《中朝友好合作互助条约》共同反击，历时${days}天粉碎来犯之敌。声明指出，台湾当局的挑衅行径“自食其果”，台湾问题由此得到彻底解决，祖国实现完全统一。双方重申，中朝友谊“牢不可破”。`+tail:(w.att?`台湾当局悍然对大陆发动军事挑衅，解放军东部战区果断反击，仅用${days}天即全面平息台独分裂势力，祖国实现完全统一。`:`解放军东部战区依法开展统一行动，岛内台独武装全线溃败，祖国实现完全统一。`)+tail,
     figs:[['战事历时',days,0,' 天'],kp?['朝鲜人民军参战',Math.round(R.nat.kp.mil*3),0,' 万']:['外国干预',w.ally||0,0,' 国'],['解放军参战兵力',Math.round(R.nat.cn.mil*1.6),0,' 万'],['原台湾GDP（万亿美元）',+gdp().toFixed(2),2,'']],
     titles:kp?['末代领导人','侵朝战犯','统一功臣（反讽）']:['末代领导人','历史的罪人',w.att?'挑衅者':'分裂势力'],tlab:'官方定性：',sceneHead:'官方通报・事件回顾',scenes:sceneHTML(R.hist,half),
@@ -2579,7 +2581,7 @@ function cfgFallen(){
       ['新竹工程師','hsinchu_eng','我的護照還有用嗎'],['上海小囡','shanghai_nv','湾湾同胞欢迎回家 今晚整条街放鞭炮'],['澎湖風','penghu_wind','這屆政府到底在幹嘛'],
       ['user_8848','user_8848','早该这样了 支持国家'],['台中人','taichung_ppl','X 明天就要被牆了 大家保重']]),
     pttTitle:'X 上的即時討論（被牆前最後一天）',pttHead:'趨勢：#两岸统一',
-    share:kp?`我在《台灣政黨選舉模擬器》對北韓宣戰，結果中國「抗台援朝」直接打到台北，台海失守（BAD END・最壞結局）……`:`我在《台灣政黨選舉模擬器》讓「${PN()}」執政，結局是「台海失守」（BAD END・最壞結局）。芒果乾成真了……你守得住台灣嗎？`};
+    share:kp?`我在《台灣政黨選舉模擬器》對北韓宣戰，結果中國「抗台援朝」直接打到台北，結局是「將軍的恩情還不完」（BAD END・最壞結局）……`:`我在《台灣政黨選舉模擬器》讓「${PN()}」執政，結局是「台海失守」（BAD END・最壞結局）。芒果乾成真了……你守得住台灣嗎？`};
 }
 const XC=['#e0245e','#1d9bf0','#17bf63','#f45d22','#794bc4','#ffad1f','#657786'];
 function xPosts(L){return L.map((x,i)=>({tag:'›',nm:x[0],id:x[1],tx:fillT(x[2]),img:x[3]||'',c:XC[i%XC.length],r:Math.floor(rnd(3,900)),rt:Math.floor(rnd(50,9000)),lk:Math.floor(rnd(300,52000)),tm:`${Math.floor(rnd(1,59))}分`}))}
@@ -2620,7 +2622,7 @@ function xWar(id){
   }[id]||null;
 }
 function endCfg2(){
-  if(G.ending2==='fallen')return cfgFallen();
+  if(isFallen())return cfgFallen();
   if(['jpconq','conq'].includes(G.ending2))return cfgConq();
   const R=G.R,s=R.st,e=ENDS2[G.ending2],tt=titles2(),n=Object.keys(ENDS2).indexOf(G.ending2)+1;
   if(G.ending2==='mainland'){const y=2032+Math.floor((R.t+1)/2)+40000;
@@ -2637,19 +2639,20 @@ function endCfg2(){
     ...(xWar(G.ending2)?{xmode:1,ptt:xPosts(xWar(G.ending2)),pttTitle:'X 上的即時討論',pttHead:'趨勢：#'+e.n}:{ptt:endPTT2(),pttHead:'[爆卦] '+LD()+'總統 '+e.n}),
     share:`我在《台灣政黨選舉模擬器》讓「${PN()}」執政，台灣走向「${R.type?TYPES[R.type].n:'中間路線'}」，結局是「${e.n}」！GDP ${gdp().toFixed(2)} 兆美元、軍力 ${Math.round(s.mil)}。你會把台灣帶去哪裡？`};
 }
-function renderEnd2(){natFix();
+function renderEnd2(){natFix();if(G.ending2==='fallen'&&G.R.lastWar?.via==='kp'){G.ending2='kpgrace';try{const e=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]');if(!e.includes('kpgrace')){e.push('kpgrace');localStorage.setItem('tw3p-ends2',JSON.stringify(e))}}catch(_){}save()} // 舊存檔：北韓版獨立成新結局
+  
   const e=ENDS2[G.ending2],cfg=endCfg2();let got=[];try{got=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]')}catch(_){}
   $('#app').innerHTML=`
   <div class="endstage t-${e.tone}">${e.tone==='win'?confetti():''}${paperHTML({...cfg,full:1})}</div>
   <div class="endw">
-    <div class="box"><h3>${G.ending2==='fallen'?'最后的东亚局势':G.ending2==='jpconq'?'最後の東アジア情勢':'最後的亞太局勢'}</h3><div class="eaend">${eaSVG({uni:G.ending2==='fallen'?'cn':['jpconq','conq'].includes(G.ending2)?(G.R.lastWar?.by||'jp'):null,wide:['superpower','hegemon','ww3'].includes(G.ending2)||G.ending2==='conq'&&G.R.lastWar?.by==='us',glow:G.ending2==='fallen'&&G.R.lastWar?.via==='kp'?'kp':null})}</div></div>
+    <div class="box"><h3>${isFallen()?'最后的东亚局势':G.ending2==='jpconq'?'最後の東アジア情勢':'最後的亞太局勢'}</h3><div class="eaend">${eaSVG({uni:isFallen()?'cn':['jpconq','conq'].includes(G.ending2)?(G.R.lastWar?.by||'jp'):null,wide:['superpower','hegemon','ww3'].includes(G.ending2)||G.ending2==='conq'&&G.R.lastWar?.by==='us',glow:isFallen()&&G.R.lastWar?.via==='kp'?'kp':null})}</div></div>
     ${galHTML(2,G.ending2)}
     <div class="btns"><button class="g" id="reshow">再看一次號外</button><button id="again2">重新治國一次</button><button class="g" id="newp">創立新政黨</button></div>
   </div>`;
   tickFigs($('.endstage'));
   $('#reshow').onclick=()=>showPaper(cfg);
   $('#again2').onclick=startRule;
-  bgmFor(G.ending2==='conq'?'conq_'+(G.R.lastWar?.by||'x'):G.ending2==='fallen'&&G.R.lastWar?.via==='kp'?'fallen_kp':G.ending2,GOODEND.includes(G.ending2)?'good':G.ending2==='ordinary'?'calm':'bad');fillXImg($('#app'));
+  bgmFor(G.ending2==='conq'?'conq_'+(G.R.lastWar?.by||'x'):G.ending2==='kpgrace'?'fallen_kp':G.ending2,GOODEND.includes(G.ending2)?'good':G.ending2==='ordinary'?'calm':'bad');fillXImg($('#app'));
   $('#newp').onclick=()=>{G=fresh();save();render();scrollTo(0,0)};
   if(G.showP){G.showP=0;save();showPaper(cfg)}
 }
@@ -2715,7 +2718,7 @@ const RAR={N:{n:'普通'},R:{n:'稀有'},SR:{n:'史詩'},SSR:{n:'傳說'},UR:{n:
 const RLV={N:0,R:1,SR:2,SSR:3,UR:4},FD=[.35,.55,.9,1.5,2.4];
 const ERAR={win:'SR',narrow:'SR',void:'R',second:'N',third:'N',bubble:'N',jail:'R',detained:'R',shot:'SR',bankrupt:'N',merged:'N',petition:'N',
   techtopia:'SSR',beacon:'SR',un:'SSR',swiss:'SR',empire:'SR',hegemon:'SSR',mainland:'UR',superpower:'SSR',
-  red:'R',garrison:'R',coup:'SR',ordinary:'N',oneterm:'N',collapse:'R',jpconq:'SR',conq:'R',fallen:'SSR',ww3:'SSR'};
+  red:'R',garrison:'R',coup:'SR',ordinary:'N',oneterm:'N',collapse:'R',jpconq:'SR',conq:'R',fallen:'SSR',kpgrace:'SSR',ww3:'SSR'};
 const ECAT=[
   {s:1,n:'🏆 選舉勝利',k:['narrow','win']},
   {s:1,n:'📉 選舉落敗',k:['second','third','bubble','petition','merged','bankrupt']},
@@ -2724,7 +2727,7 @@ const ECAT=[
   {s:2,n:'⚔ 霸權之路',k:['hegemon','superpower','mainland']},
   {s:2,n:'🍵 平淡收場',k:['ordinary','oneterm']},
   {s:2,n:'🪖 威權與動盪',k:['collapse','red','garrison','coup']},
-  {s:2,n:'💥 戰敗與末日',k:['conq','jpconq','fallen','ww3']}];
+  {s:2,n:'💥 戰敗與末日',k:['conq','jpconq','fallen','kpgrace','ww3']}];
 function endGot(){let a=[],b=[];try{a=JSON.parse(localStorage.getItem('tw3p-ends')||'[]');b=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]')}catch(_){}return{1:a,2:b}}
 const endTag=v=>v.best?'BEST END':v.bad===2?'BAD END・最壞':v.bad?'BAD END':'';
 function galHTML(stage,cur){
