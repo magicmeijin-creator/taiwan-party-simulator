@@ -553,7 +553,7 @@ body.cineon .top{z-index:62}
 /* --- 暫停 --- */
 .pzb{position:fixed;top:10px;right:10px;z-index:70;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(20,20,24,.85);color:#fff;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .pzb:hover{background:#000}
-body.haspz .top .in{padding-right:60px}
+body.haspz .top .in{padding-right:164px}
 body.cineon .pzb{display:none}
 .pz{position:fixed;inset:0;z-index:80;background:rgba(6,7,10,.72);display:grid;place-items:center;padding:16px;animation:pzin .15s ease-out}
 @keyframes pzin{from{opacity:0}}
@@ -599,9 +599,9 @@ body.cineon .pzb{display:none}
 @keyframes urb{to{background-position:0 0,300% 0}}
 
 /* ===== 解鎖動畫 ===== */
-.unl{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;cursor:pointer;
+.eul{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;cursor:pointer;
   background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--rc) 22%,rgba(6,7,11,.9)),rgba(6,7,11,.93) 60%);animation:uin .3s both;-webkit-user-select:none;user-select:none}
-.unl.out{animation:uout .3s forwards}
+.eul.out{animation:uout .3s forwards}
 .u-UR{animation:uin .3s both,urum .1s linear .25s 18}
 .u-head{position:relative;z-index:4;color:var(--rc);font-weight:900;font-size:clamp(22px,4.4vw,36px);letter-spacing:6px;text-align:center;padding:0 12px;
   text-shadow:0 0 18px var(--rc),0 2px 0 rgba(0,0,0,.5);animation:uh .5s calc(var(--fd) + .05s) cubic-bezier(.2,1.6,.4,1) both}
@@ -674,13 +674,40 @@ button:not(:disabled):active{transform:translateY(1px) scale(.975)}
 .sfxb{position:fixed;top:10px;right:10px;z-index:70;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(20,20,24,.85);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:grid;place-items:center;padding:0}
 .haspz .sfxb{right:62px}
 .sfxb:hover{background:#000}
-@media print{.sfxb,.unl,.fxg,.fxf{display:none}}
+@media print{.sfxb,.eul,.fxg,.fxf{display:none}}
 @media(prefers-reduced-motion:reduce){
-  .unl,.unl *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+  .eul,.eul *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
   .u-rays,.u-ring,.u-pt,.u-flash{display:none}
   .ec.r-UR,.ec.fresh,.ec::after{animation:none}
   button:not(:disabled):active,.op:hover:not(:disabled){transform:none}
 }
+.musb{right:62px}.haspz .musb{right:114px}.musb[hidden]{display:none}
+.musb span{font-size:22px;line-height:1;position:relative}
+.musb.off span{opacity:.5}
+.musb.off span::after{content:'';position:absolute;left:-5px;right:-5px;top:50%;height:3px;background:#ff4d4d;transform:rotate(-45deg);border-radius:2px}
+@media(max-width:560px){
+  .pzb,.sfxb{width:38px;height:38px;font-size:15px}.pzb{font-size:13px}
+  .musb{right:54px}.haspz .sfxb{right:54px}.haspz .musb{right:98px}
+  body.haspz .top .in{padding-right:16px;gap:6px 12px}
+  body.haspz .top .in>:nth-child(2){flex:1 0 calc(100% - 184px);min-width:0;margin-right:124px}
+}
+
+/* ===== 北韓戰爭結局：國界內的白光 ===== */
+.ea .ngl{pointer-events:none}
+.ngl-b{fill:#86abd9;filter:drop-shadow(0 0 3px #fff)}
+.ngl-h{animation:nglh 1.4s ease-in-out infinite alternate}
+.ngl-o{fill:none;stroke:#1b1d22;stroke-width:2.2;stroke-linejoin:round}
+@keyframes nglh{from{transform:scale(.55);opacity:.85}to{transform:scale(1.25);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ngl-h{animation:none;transform:scale(1.5)}}
+/* ===== 地圖縮放 ===== */
+.eaend{position:relative}
+.mapw svg,.eaend svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.mapw.zoomed svg,.eaend.zoomed svg{touch-action:none;cursor:grab}
+.mapw.drag svg,.mapw.drag svg *,.eaend.drag svg{cursor:grabbing!important}
+.mzb{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.25);background:var(--card)}
+.mzb button{width:40px;height:40px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:19px;font-weight:900;padding:0}
+.mzb button:last-child{border-bottom:0}.mzb button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.mzb button:disabled{opacity:.35;cursor:default}
 @media(max-width:1180px){.pl{width:236px}.pr{width:370px}.mapw{left:256px;right:390px}.src{right:396px}}
 @media(max-width:900px){
   .stage{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;padding-bottom:0}
@@ -2222,6 +2249,9 @@ function eaSVG(o={}){
   let s=`<svg class="ea" viewBox="0 0 900 935" preserveAspectRatio="xMidYMid meet" role="group" aria-label="東亞局勢地圖"><defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="${G.party.color}"/><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(0,0,0,.35)" stroke-width="4"/></pattern></defs><path class="bgc" d="${EA._bg}${EA.mn.d}"/>`;
   for(const k of['cn','ru','jp','kr','kp','vn','ph'])s+=`<path class="ctry${o.click?' ck':''}${R&&R.sel===k?' sel':''}" data-n="${k}" d="${EA[k].d}" fill="${fillN(k)}"${o.click?` tabindex="0" role="button" aria-label="${NAT[k].n}"`:''}/>`;
   s+=`<path class="ctry${uni?'':' twn'}" d="${EA.tw.d}" fill="${uni?ucol:G.party.color}"/>`;
+  if(o.glow){const d=EA[o.glow].d,[gx,gy]=ELP[o.glow]; // 白光全部裁切在國界內，只留一圈很細的邊光
+    s+=`<g class="ngl" aria-hidden="true"><defs><clipPath id="nglc"><path d="${d}"/></clipPath><radialGradient id="nglg"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <path class="ngl-b" d="${d}"/><g clip-path="url(#nglc)"><g transform="translate(${gx} ${gy})"><circle class="ngl-h" r="95" fill="url(#nglg)"/></g></g><path class="ngl-o" d="${d}"/></g>`}
   s+=`<g class="${o.click?'ck':''}" data-n="us"${o.click?' tabindex="0" role="button" aria-label="美國"':''}><rect class="uscard${R&&R.sel==='us'?' sel':''}" x="770" y="572" width="118" height="64" rx="8" fill="${fillN('us')}"/><text x="829" y="598" text-anchor="middle" class="el">美國 →</text><text x="829" y="620" text-anchor="middle" class="es">${R?`軍力 ${Math.round(R.nat.us.mil)}`:'太平洋彼岸'}</text></g>`;
   for(const k of['cn','ru','jp','kr','kp','vn','ph']){const [x,y]=ELP[k];s+=`<text x="${x}" y="${y}" text-anchor="middle" class="el">${NAT[k].n}${R?.nat[k].own?'（佔領）':''}</text>${R?`<text x="${x}" y="${y+18}" text-anchor="middle" class="es">軍力 ${Math.round(R.nat[k].mil)}</text>`:''}`}
   s+=`<text x="${ELP.tw[0]}" y="${ELP.tw[1]}" class="el">${uni?({cn:'中国台湾',jp:'日本国 台湾県',us:'U.S. Taiwan'}[uni]||NAT[uni].n+'屬台灣'):'台灣'}</text>${R&&!uni?`<text x="${ELP.tw[0]}" y="${ELP.tw[1]+18}" class="es">軍力 ${Math.round(R.st.mil)}</text>`:''}`;
@@ -2312,6 +2342,10 @@ async function idbGet(k){const d=await idbOpen();return new Promise(r=>{const t=
 async function idbPut(k,v){const d=await idbOpen();return new Promise(r=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>r(1);t.onerror=()=>r(0)})}
 /* 內建原創配樂（Web Audio 即時合成）：沒有音樂檔時也能直接播放 */
 let AC=null;const acGet=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}return AC};
+/* 合成音效與配樂的總輸出：放大後經過限幅器，避免破音。音樂檔（mp3）不走這裡，音量不變 */
+let OUTB=null;
+function mkBus(c){const g=c.createGain(),l=c.createDynamicsCompressor();g.gain.value=1.5;l.threshold.value=-9;l.knee.value=6;l.ratio.value=14;l.attack.value=.003;l.release.value=.16;g.connect(l);l.connect(c.destination);return g}
+const outBus=()=>OUTB||(OUTB=mkBus(acGet()));
 ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(AC&&AC.state==='suspended'&&BGM.a&&!BGM.a.paused)AC.resume()},{capture:true}));
 function SQ(v,str,vol=1,t0=0){const ev=[];let t=t0;for(const tok of str.trim().split(/\s+/)){const[n,d]=tok.split(':');const dd=+d||1;if(n!=='-')ev.push({v,m:+n||0,t,d:dd,vol});t+=dd}return ev}
 const rep=(s,n)=>Array(n).fill(s).join(' ');
@@ -2358,7 +2392,7 @@ function synth(name){
   const ctx=acGet();if(!ctx)return null;const th=THEMES[name](),spb=60/th.bpm,L=th.len*spb;let out=null,next=0,timer=null;
   const sched=()=>{while(next<ctx.currentTime+1.2){for(const e of th.ev)voice(ctx,out,e,next+e.t*spb,e.d*spb);next+=L}};
   const o={paused:true,synth:1,
-    play(){ctx.resume().catch(()=>{});out=ctx.createGain();out.gain.value=.5;out.connect(ctx.destination);next=Math.max(ctx.currentTime+.08,next);if(next>ctx.currentTime+1.3)next=ctx.currentTime+.08;
+    play(){ctx.resume().catch(()=>{});out=ctx.createGain();out.gain.value=.65;out.connect(outBus());next=Math.max(ctx.currentTime+.08,next);if(next>ctx.currentTime+1.3)next=ctx.currentTime+.08;
       sched();clearInterval(timer);timer=setInterval(sched,250);o.paused=false;return Promise.resolve()},
     pause(){clearInterval(timer);if(out){out.gain.setValueAtTime(0,ctx.currentTime);out.disconnect();out=null}next=0;o.paused=true}};
   return o;
@@ -2505,7 +2539,7 @@ function renderEnd2(){
   $('#app').innerHTML=`
   <div class="endstage t-${e.tone}">${e.tone==='win'?confetti():''}${paperHTML({...cfg,full:1})}</div>
   <div class="endw">
-    <div class="box"><h3>${G.ending2==='fallen'?'最后的东亚局势':G.ending2==='jpconq'?'最後の東アジア情勢':'最後的東亞局勢'}</h3><div class="eaend">${eaSVG({uni:G.ending2==='fallen'?'cn':['jpconq','conq'].includes(G.ending2)?(G.R.lastWar?.by||'jp'):null})}</div></div>
+    <div class="box"><h3>${G.ending2==='fallen'?'最后的东亚局势':G.ending2==='jpconq'?'最後の東アジア情勢':'最後的東亞局勢'}</h3><div class="eaend">${eaSVG({uni:G.ending2==='fallen'?'cn':['jpconq','conq'].includes(G.ending2)?(G.R.lastWar?.by||'jp'):null,glow:G.ending2==='fallen'&&G.R.lastWar?.via==='kp'?'kp':null})}</div></div>
     ${galHTML(2,G.ending2)}
     <div class="btns"><button class="g" id="reshow">再看一次號外</button><button id="again2">重新治國一次</button><button class="g" id="newp">創立新政黨</button></div>
   </div>`;
@@ -2609,7 +2643,7 @@ function unlockArm(){
   clearInterval(UNLT);if(!G.unl)return;
   UNLT=setInterval(()=>{
     if(!G.unl||!['end','end2'].includes(G.phase)){clearInterval(UNLT);return}
-    if(COVER||!$('#flash').hidden||document.querySelector('.cine,#pz,.unl'))return;
+    if(COVER||!$('#flash').hidden||document.querySelector('.cine,#pz,.eul'))return;
     clearInterval(UNLT);const u=G.unl;G.unl=null;save();setTimeout(()=>playUnlock(u),350);
   },250);
 }
@@ -2618,7 +2652,7 @@ function playUnlock(u){
   const r=ERAR[u[1]]||'N',lv=RLV[r],fd=FD[lv],tg=endTag(v);
   const np=[0,10,26,44,80][lv];
   const parts=Array.from({length:np},()=>`<em style="--a:${rnd(0,360).toFixed(0)}deg;--d:${rnd(110,lv>=3?520:300).toFixed(0)}px;--t:${rnd(.7,1.5).toFixed(2)}s;--dl:${(fd+rnd(0,.2)).toFixed(2)}s;--s:${rnd(4,lv>=3?11:8).toFixed(0)}px"></em>`).join('');
-  const d=document.createElement('div');d.className=`unl r-${r} u-${r}`;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','結局解鎖：'+v.n);
+  const d=document.createElement('div');d.className=`eul r-${r} u-${r}`;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','結局解鎖：'+v.n);
   d.style.setProperty('--fd',fd+'s');
   d.innerHTML=`${lv>=3?'<div class="u-rays"></div>':''}${lv>=4?'<div class="u-rays u2"></div><div class="u-ring"></div><div class="u-ring r2"></div><div class="u-ring r3"></div>':''}
     <div class="u-flash"></div><div class="u-pt">${parts}</div>
@@ -2640,7 +2674,7 @@ function playUnlock(u){
 
 /* ---------- 音效（Web Audio 合成，不需音檔） ---------- */
 const SFX={on:(()=>{try{return localStorage.getItem('tw3p-sfx')!=='0'}catch(_){return true}})(),m:null};
-function sfxOut(){const c=acGet();if(!c)return null;if(c.state==='suspended')c.resume();if(!SFX.m){SFX.m=c.createGain();SFX.m.gain.value=.55;SFX.m.connect(c.destination)}return c}
+function sfxOut(){const c=acGet();if(!c)return null;if(c.state==='suspended')c.resume();if(!SFX.m){SFX.m=c.createGain();SFX.m.gain.value=2;SFX.m.connect(outBus())}return c}
 const mhz=m=>440*Math.pow(2,(m-69)/12);
 function tn(f,t,d,o={}){const c=AC,{type='sine',v=.2,f2=null,a=.005,lp=null}=o;
   const os=c.createOscillator(),g=c.createGain();os.type=type;os.frequency.setValueAtTime(f,t);if(f2)os.frequency.exponentialRampToValueAtTime(f2,t+d);
@@ -2718,7 +2752,7 @@ document.addEventListener('pointerdown',e=>{
   sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650);
 },true);
 document.addEventListener('click',e=>{
-  const b=e.target.closest?.('button');if(!b||b.disabled||b.id==='sfxb')return;
+  const b=e.target.closest?.('button');if(!b||b.disabled||b.id==='sfxb'||b.id==='musb')return;
   if(b.matches('.op,[id^="wt"]'))sfx('pick');else if(b.matches('.nx'))sfx('next');
   else if(b.matches('.cv-go,#cvs,#cvc,.big,#go2,#again,#again2'))sfx('start');
   else if(b.matches('#fgo,.pz-b,#pzb'))sfx('close');
@@ -2731,7 +2765,149 @@ function sfxMount(){
   b.textContent=SFX.on?'🔊':'🔇';b.setAttribute('aria-label',SFX.on?'關閉音效':'開啟音效');b.title=SFX.on?'音效：開':'音效：關';b.setAttribute('aria-pressed',String(!SFX.on));
 }
 queueMicrotask(sfxMount);
-{const f0=stopAll;stopAll=function(){f0();clearInterval(UNLT);document.querySelectorAll('.unl,.fxg,.fxf').forEach(x=>x.remove())}}
+{const f0=stopAll;stopAll=function(){f0();clearInterval(UNLT);document.querySelectorAll('.eul,.fxg,.fxf').forEach(x=>x.remove())}}
+
+/* ---------- 背景音樂（原創，Web Audio 即時合成） ---------- */
+const mChord=(chs,vol,v='pad')=>chordEv(v,chs,4,vol);
+const mBass=(rs,pat,vol)=>rs.flatMap((r,i)=>SQ('bass',pat.map(([o,d])=>o===null?`-:${d}`:`${r+o}:${d}`).join(' '),vol,i*4));
+const mArp=(chs,vol,t0=0)=>chs.flatMap((c,i)=>SQ('pluck',[0,1,2,1,0,1,2,1].map(n=>c[n]+':.5').join(' '),vol,t0+i*4));
+const mAt=(ev,t)=>ev.map(e=>({...e,t:e.t+t}));
+const C_={C:[60,64,67],G:[59,62,67],Am:[57,60,64],F:[57,60,65],Dm:[57,62,65],E:[56,59,64],Em:[55,59,64],D:[57,62,66],Bb:[58,62,65],A:[57,61,64],Gm:[58,62,67],Cm:[60,63,67],Ab:[60,63,68],Fm:[60,65,68],B:[59,63,66]};
+const cs=s=>s.split(' ').map(k=>C_[k]);
+const AMBT={
+  // 封面、創黨：輕快明亮
+  cover:()=>{const a=cs('C G Am F C G F G'),b=cs('Am F C G Am F C G'),p=[[0,1.5],[0,.5],[7,1],[12,1]];return{bpm:108,len:64,vol:.95,ev:[
+    ...SQ('koto','76:1 79:1 79:.5 81:.5 79:1 74:1.5 76:.5 79:2 76:1 72:1 72:.5 74:.5 76:1 77:1 76:.5 74:.5 72:2 76:1 79:1 84:1 79:1 83:1.5 81:.5 79:2 81:1 79:.5 77:.5 76:1 74:1 74:1 71:1 74:2 72:2 76:2 77:1.5 76:.5 72:2 79:2 76:1 74:1 74:4 72:1 74:1 76:2 77:1 79:1 81:2 79:1.5 76:.5 72:2 74:2 71:2',.62),
+    ...mArp([...a,...b],.42),...mChord([...a,...b],.32),...mBass([48,43,45,41,48,43,41,43,45,41,48,43,45,41,48,43],p,.62),...SQ('k',rep('x:2',32),.42),...SQ('s',rep('x:2',32),.22,1)]}},
+  // 選舉篇：俏皮的選戰節奏
+  elect:()=>{const a=cs('Am Am Dm E Am F Dm E'),b=cs('C G Am E F C Dm E'),p=[[0,.5],[null,.5],[0,.5],[12,.5],[null,.5],[7,.5],[0,1]];return{bpm:104,len:64,vol:.95,ev:[
+    ...SQ('pluck','69:.5 72:.5 76:1 -:.5 74:.5 72:1 69:.5 72:.5 76:.5 79:.5 76:2 77:1 74:.5 72:.5 74:1 69:1 71:1.5 68:.5 64:2 69:.5 72:.5 76:1 -:.5 74:.5 72:1 72:.5 74:.5 77:1 76:.5 74:.5 72:1 74:1 77:.5 76:.5 74:1 72:1 71:1 68:1 71:2',.95),
+    ...SQ('koto','72:2 76:2 74:2 71:2 72:1.5 71:.5 69:2 68:2 71:2 69:1 72:1 77:2 76:2 72:2 74:1 72:1 69:2 71:2 68:2',.6,32),
+    ...mArp(b,.4,32),...mChord([...a,...b],.3),...mBass([45,45,38,40,45,41,38,40,48,43,45,40,41,48,38,40],p,.68),...SQ('k',rep('x:2',32),.45),...SQ('s',rep('x:2',32),.26,1),...SQ('s',rep('x:1',64),.09,.5)]}},
+  // 選前倒數：緊湊
+  final:()=>{const a=cs('Dm Dm Bb A Dm F Gm A');return{bpm:130,len:32,vol:.85,ev:[
+    ...SQ('brass','74:1.5 77:.5 81:2 79:1 77:1 74:2 70:1.5 74:.5 77:2 76:2 73:2 74:1.5 77:.5 81:2 84:1 81:1 77:2 79:1 77:1 74:1 70:1 69:2 73:2',.6),
+    ...mArp(a,.45),...mChord(a,.34),...mBass([38,38,34,33,38,41,43,33],[[0,.5],[0,.5],[12,.5],[0,.5],[0,.5],[0,.5],[12,.5],[0,.5]],.62),...SQ('k',rep('x:1',32),.5),...SQ('s',rep('x:2',16),.28,1),...SQ('s',rep('x:1',32),.1,.5)]}},
+  // 治國篇：沉穩
+  rule:()=>{const a=cs('G Em Am D G Em Am D'),b=cs('C D Em Em C D G G');return{bpm:84,len:64,vol:1.05,ev:[
+    ...SQ('koto','74:2 79:1 76:1 76:3 74:1 72:2 76:2 74:4 79:2 83:1 81:1 79:2 76:2 76:1 72:1 69:2 69:1 71:1 74:2 76:2 79:2 78:2 74:2 79:3 78:1 76:4 76:1 74:1 72:2 74:1 76:1 78:2 79:4 -:4',.62),
+    ...mArp([...a,...b],.32),...mChord([...a,...b],.5),...mBass([43,40,45,38,43,40,45,38,48,38,40,40,48,38,43,43],[[0,3],[7,1]],.62),...SQ('k',rep('x:4',16),.38),...SQ('s',rep('x:4',16),.13,2)]}},
+  // 戒嚴：進行曲
+  martial:()=>{const a=cs('Cm Ab Fm G Cm Ab Fm G');return{bpm:100,len:32,vol:.85,ev:[
+    ...SQ('brass','60:1 63:1 67:1.5 67:.5 68:1 67:.5 65:.5 63:2 65:1 68:1 72:1 68:1 67:3 62:1 72:1.5 70:.5 67:1 63:1 68:1 67:1 63:2 65:1 63:1 62:1 60:1 62:2 59:2',.62),
+    ...mChord(a,.36),...mBass([36,44,41,43,36,44,41,43],[[0,1],[7,1],[0,1],[7,1]],.65),...SQ('k',rep('x:2',16),.6),...SQ('s',rep('x:1 x:.5 x:.5',16),.24,0)]}},
+  // 戰爭：急促
+  war:()=>{const a=cs('Em C Am B Em C Am B');return{bpm:144,len:32,vol:.85,ev:[
+    ...SQ('brass','64:.5 -:.5 64:.5 67:.5 71:2 72:1.5 71:.5 67:2 69:1 72:1 76:2 75:2 71:2 76:1.5 74:.5 71:2 72:1 76:1 79:2 76:1 72:1 69:2 71:1 69:1 66:2',.68),
+    ...mChord(a,.4),...mBass([40,36,33,35,40,36,33,35],[[0,.5],[0,.5],[0,.5],[12,.5],[0,.5],[0,.5],[7,.5],[0,.5]],.62),...SQ('k',rep('x:1 x:.5 x:.5',16),.55),...SQ('s',rep('x:2',16),.3,1),...SQ('boom','x:16 x:16',.4)]}}
+};
+const AMB={on:(()=>{try{return localStorage.getItem('tw3p-mus')!=='0'}catch(_){return true}})(),ok:false,k:null,g:null,t:null};
+const AMBV=.27;
+function ambStop(fade=.5){
+  clearInterval(AMB.t);AMB.t=null;AMB.k=null;const g=AMB.g;AMB.g=null;if(!g)return;
+  const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,fade/4);setTimeout(()=>g.disconnect(),fade*1000+150);
+}
+function ambPlay(k){
+  ambStop();const c=acGet();if(!c)return;
+  const th=AMBT[k](),spb=60/th.bpm,ev=th.ev.slice().sort((a,b)=>a.t-b.t),g=c.createGain();
+  g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(AMBV,c.currentTime+.8);g.connect(outBus());
+  const mix=c.createGain();mix.gain.value=th.vol;mix.connect(g);
+  let i=0,base=c.currentTime+.15;AMB.k=k;AMB.g=g;
+  const step=()=>{
+    if(c.state!=='running')return;
+    // 分頁睡著後回來：從頭接上，不補播過期的音
+    if(base+ev[i].t*spb<c.currentTime-.3){i=0;base=c.currentTime+.1}
+    while(base+ev[i].t*spb<c.currentTime+1.3){const e=ev[i];voice(c,mix,e,Math.max(c.currentTime,base+e.t*spb),e.d*spb);if(++i>=ev.length){i=0;base+=th.len*spb}}
+  };
+  step();AMB.t=setInterval(step,200);
+}
+/* 目前畫面該放哪一首；結局畫面交給結算歌 */
+function ambWant(){
+  if(!AMB.on||!AMB.ok||document.hidden||BGM.key||document.querySelector('.cine'))return null;
+  if(COVER||G.phase==='setup')return 'cover';
+  if(G.phase==='play')return G.t>=20?'final':'elect';
+  if(G.phase==='rule'&&G.R)return G.R.war?'war':G.R.martial?'martial':'rule';
+  return null;
+}
+function ambSync(){
+  const w=ambWant();if(w!==AMB.k){w?ambPlay(w):ambStop()}
+  if(AMB.g){const lv=document.querySelector('#pz')?AMBV*.35:AMBV;if(AMB.lv!==lv){if(AMB.lv)AMB.g.gain.setTargetAtTime(lv,AC.currentTime,.15);AMB.lv=lv}}else AMB.lv=null;
+  const b=$('#musb');if(b)b.hidden=!COVER&&['end','end2'].includes(G.phase);
+}
+setInterval(ambSync,300);
+document.addEventListener('visibilitychange',ambSync);
+/* 瀏覽器規定要先點一下才能出聲 */
+['pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{
+  if(!AMB.on||(AMB.ok&&AC?.state==='running'))return;const c=acGet();if(!c)return;
+  c.resume().then(()=>{AMB.ok=true;ambSync()}).catch(()=>{});
+},true));
+function musMount(){
+  let b=$('#musb');if(!b){b=document.createElement('button');b.id='musb';b.className='sfxb musb';document.body.appendChild(b);
+    b.onclick=()=>{AMB.on=!AMB.on;try{localStorage.setItem('tw3p-mus',AMB.on?'1':'0')}catch(_){}musMount();ambSync()}}
+  b.innerHTML='<span>♪</span>';b.classList.toggle('off',!AMB.on);
+  b.setAttribute('aria-label',AMB.on?'關閉背景音樂':'開啟背景音樂');b.title=AMB.on?'背景音樂：開':'背景音樂：關';b.setAttribute('aria-pressed',String(!AMB.on));
+}
+queueMicrotask(musMount);
+
+/* ---------- 地圖縮放：滾輪／雙指／按鈕，放大後可拖曳 ---------- */
+const MZ={},MZMAX=8; // 依地圖種類記住縮放，重繪後保留
+const mzBox=el=>el?.closest?.('.mapw,.eaend'),mzSvg=b=>b?.querySelector('svg.tw,svg.ea');
+const mzKey=b=>(b.classList.contains('eaend')?'end':'play')+(b.querySelector('svg.tw')?'tw':'ea');
+function mzApply(b,anim){
+  const v=mzSvg(b);if(!v)return;if(!v._vb)v._vb=v.getAttribute('viewBox').split(/\s+/).map(Number);
+  const [X,Y,W,H]=v._vb,z=MZ[mzKey(b)]||(MZ[mzKey(b)]={s:1,x:0,y:0});
+  z.s=clamp(z.s,1,MZMAX);const w=W/z.s,h=H/z.s;z.x=clamp(z.x,0,W-w);z.y=clamp(z.y,0,H-h);
+  const to=[X+z.x,Y+z.y,w,h];cancelAnimationFrame(v._raf);
+  if(anim&&!RM.matches){const fr=v.getAttribute('viewBox').split(/\s+/).map(Number),t0=performance.now();
+    const st=n=>{const p=clamp((n-t0)/200,0,1),e=1-(1-p)**3;v.setAttribute('viewBox',fr.map((a,i)=>a+(to[i]-a)*e).join(' '));if(p<1)v._raf=requestAnimationFrame(st)};v._raf=requestAnimationFrame(st)}
+  else v.setAttribute('viewBox',to.join(' '));
+  b.classList.toggle('zoomed',z.s>1.001);
+  const t=b.querySelector('.mzb');if(t){t.querySelector('[data-z="in"]').disabled=z.s>=MZMAX;t.querySelector('[data-z="out"]').disabled=t.querySelector('[data-z="0"]').disabled=z.s<=1.001}
+}
+const mzPt=(v,x,y)=>{const m=v.getScreenCTM();return m?new DOMPoint(x,y).matrixTransform(m.inverse()):null};
+function mzZoom(b,f,cx,cy,anim){
+  const v=mzSvg(b);if(!v)return;const z=MZ[mzKey(b)],r=v.getBoundingClientRect(),p=mzPt(v,cx??r.left+r.width/2,cy??r.top+r.height/2);if(!p)return;
+  const cur=v.getAttribute('viewBox').split(/\s+/).map(Number),s=clamp(z.s*f,1,MZMAX),k=z.s/s;
+  z.x=p.x-(p.x-cur[0])*k-v._vb[0];z.y=p.y-(p.y-cur[1])*k-v._vb[1];z.s=s;mzApply(b,anim);
+}
+function mzPan(b,dx,dy){const v=mzSvg(b),m=v&&v.getScreenCTM();if(!m)return;const z=MZ[mzKey(b)];z.x-=dx/m.a;z.y-=dy/m.d;mzApply(b)}
+function mzMount(){
+  document.querySelectorAll('.mapw,.eaend').forEach(b=>{
+    if(!mzSvg(b))return;
+    if(!b.querySelector('.mzb')){const d=document.createElement('div');d.className='mzb';d.setAttribute('role','group');d.setAttribute('aria-label','地圖縮放');
+      d.innerHTML='<button data-z="in" aria-label="放大地圖" title="放大">＋</button><button data-z="out" aria-label="縮小地圖" title="縮小">－</button><button data-z="0" aria-label="還原地圖大小" title="還原">⟲</button>';
+      d.onclick=e=>{const k=e.target.closest('[data-z]')?.dataset.z;if(!k)return;if(k==='0'){MZ[mzKey(b)]={s:1,x:0,y:0};mzApply(b,1)}else mzZoom(b,k==='in'?1.6:1/1.6,null,null,1)};b.appendChild(d)}
+    mzApply(b);
+  });
+}
+document.addEventListener('wheel',e=>{
+  const b=mzBox(e.target);if(!b||!mzSvg(b))return;const z=MZ[mzKey(b)];if(!z)return;
+  if(b.classList.contains('eaend')&&!e.ctrlKey)return;          // 結局頁很長：滾輪留給捲動，用按鈕或 Ctrl＋滾輪
+  if(e.deltaY>0&&z.s<=1.001&&!e.ctrlKey)return;                 // 已是原始大小：照常捲動頁面
+  e.preventDefault();mzZoom(b,Math.exp(-clamp(e.deltaY*(e.deltaMode===1?30:1),-160,160)*.0025),e.clientX,e.clientY);
+},{passive:false});
+let mzP=new Map(),mzB=null,mzMoved=false,mzD=0;
+document.addEventListener('pointerdown',e=>{
+  if(e.isPrimary){mzP.clear();mzMoved=false;mzB=null}
+  const b=mzBox(e.target);if(!b||e.target.closest('.mzb')||e.button>0||!mzSvg(b))return;
+  mzB=b;mzP.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});
+  if(mzP.size===2){const[a,c]=[...mzP.values()];mzD=Math.hypot(a.x-c.x,a.y-c.y)}
+});
+document.addEventListener('pointermove',e=>{
+  const p=mzP.get(e.pointerId);if(!p||!mzB?.isConnected)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(mzP.size>=2){p.x=e.clientX;p.y=e.clientY;const[a,c]=[...mzP.values()],d=Math.hypot(a.x-c.x,a.y-c.y);mzMoved=true;
+    mzPan(mzB,dx/2,dy/2);if(mzD>0&&d>0)mzZoom(mzB,d/mzD,(a.x+c.x)/2,(a.y+c.y)/2);mzD=d;return}
+  if(MZ[mzKey(mzB)].s<=1.001)return;
+  if(!mzMoved&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<6)return;
+  mzMoved=true;mzB.classList.add('drag');p.x=e.clientX;p.y=e.clientY;mzPan(mzB,dx,dy);
+});
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{mzP.delete(e.pointerId);if(!mzP.size)mzB?.classList.remove('drag')}));
+// 雙指時擋掉頁面捲動；拖曳完不要誤選縣市
+document.addEventListener('touchmove',e=>{const b=mzBox(e.target);if(b&&e.cancelable&&(e.touches.length>1||b.classList.contains('zoomed')))e.preventDefault()},{passive:false});
+document.addEventListener('click',e=>{if(mzMoved&&mzBox(e.target)&&!e.target.closest('.mzb')){mzMoved=false;e.stopPropagation();e.preventDefault()}},true);
+{const f0=fxEnter;fxEnter=function(){f0();mzMount()}}
+{const f0=restartGame;restartGame=function(){for(const k in MZ)delete MZ[k];f0()}}
 
 const ro=new ResizeObserver(()=>chartSVG($('#chart')));ro.observe(document.body);
 addEventListener('keydown',e=>{
