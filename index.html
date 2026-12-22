@@ -726,7 +726,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.975)}
 @media(max-width:900px){.stage.rule .mapw .ea{-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(transparent,#000 7%,#000 93%,transparent)}}
 .lockp{color:var(--red)!important;font-weight:700}
 /* ===== 偷襲珍珠港 ===== */
-.ph{display:block;width:100%;height:190px}.ph-s{fill:#0e1a28}.ph-p{fill:#10131c}
+.phsv{display:block;width:100%;height:190px}.ph-s{fill:#0e1a28}.ph-p{fill:#10131c}
 .ph-f{transform:translateX(-60px)}.ph-x{fill:#ffb52e;opacity:0;transform-box:fill-box;transform-origin:center}
 .phb.fly .ph-f{animation:phf 2.3s linear forwards}.phb.fair .ph-f{display:none}
 .phb.hit .ph-x{animation:phx .8s calc(1.1s + var(--i)*.16s) ease-out 2}.phb.miss .ph-x:nth-child(2){animation:none}
@@ -1147,7 +1147,7 @@ function ptt(R,txt){
   for(let k=0;k<n;k++){const r=Math.random();if(d>.6&&r<.7||d>-.3&&d<=.6&&r<.35)add('推',pick(PU));else if(d<-.3&&r<.7||r<.55)add('噓',pick(BO));else add('→',pick(AR))}
   return out.slice(0,4);
 }
-const pttHTML=(cm,head)=>`<div class="ptt" aria-label="網友反應">${head?`<div class="ph">${esc(head)}</div>`:''}${cm.map(x=>`<div class="l"><b class="${x.tag==='推'?'pu':x.tag==='噓'?'bo':'ar'}">${x.tag}</b> <span class="id">${esc(x.id)}:</span><span class="tx">${esc(x.tx)}</span><span class="tm">${esc(x.tm)}</span></div>`).join('')}</div>`;
+const pttHTML=(cm,head)=>`<div class="ptt" aria-label="網友反應">${head?`<div class="ph">${esc(head)}</div>`:''}${cm.map((x,i)=>`<div class="l"><b class="${x.tag==='推'?'pu':x.tag==='噓'?'bo':'ar'}">${x.tag}</b> <span class="id">${esc(x.id)}:</span><span class="tx">${esc(x.tx)}</span><span class="tm">${esc(cm.map(y=>y.tm).sort()[i])}</span></div>`).join('')}</div>`;
 function titles(){
   const h=(G.hist||[]).map(x=>x.c).join('|'),s=G.st,t=[];
   if(G.stadC.length)t.push(G.stadC.length>1?'雙巨蛋狂魔':'巨蛋狂魔');
@@ -3051,7 +3051,7 @@ function pearl(){
   const R=G.R,f=$('#flash');f.onclick=null;
   const sea=Array.from({length:5},(_,i)=>`<g transform="translate(${70+i*118} ${158+(i%2)*14})"><path class="ph-s" d="M-38,0H40L30,12H-30ZM-18,0V-9H14V0ZM-4,-9V-20H4V-9Z"/><circle class="ph-x" r="20" cy="-4" style="--i:${i}"/></g>`).join('');
   const pl=Array.from({length:7},(_,i)=>`<g transform="translate(${-i*52-(i%2)*18} ${34+(i%3)*22})"><path class="ph-p" d="M0,0L-26,-3L-32,-12H-37L-34,-2L-40,0L-34,2L-37,9H-32L-26,3ZM-12,-2L-22,-19H-17L-3,-1ZM-12,2L-22,17H-17L-3,1Z"/></g>`).join('');
-  f.innerHTML=`<div class="imp phb"><svg class="ph" viewBox="0 0 640 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="phs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26325c"/><stop offset=".55" stop-color="#e0785a"/><stop offset=".72" stop-color="#ffc977"/></linearGradient></defs>
+  f.innerHTML=`<div class="imp phb"><svg class="phsv" viewBox="0 0 640 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="phs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26325c"/><stop offset=".55" stop-color="#e0785a"/><stop offset=".72" stop-color="#ffc977"/></linearGradient></defs>
     <rect width="640" height="140" fill="url(#phs)"/><circle cx="470" cy="128" r="30" fill="#fff0c0"/><path d="M0,136L90,96L150,118L230,82L330,130L640,138V142H0Z" fill="#33294a"/><rect y="138" width="640" height="52" fill="#1d3b57"/>${sea}<g class="ph-f">${pl}</g></svg>
     <div class="imp-c"><small>第一階段・夏威夷</small><h2>偷襲珍珠港</h2><p id="php">美國太平洋艦隊正停在港內。要打美國本土，得先拿下夏威夷。選擇開戰方式：</p>
     <div class="imp-btn" id="phk">${PEARL.map((x,i)=>`<button class="go phg" data-ph="${i}">${x.t}<small>${x.h}${x.fair?'':`（成功率約 ${Math.round(x.p(R.st)*100)}%）`}</small></button>`).join('')}</div></div></div>`;
