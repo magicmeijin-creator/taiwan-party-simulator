@@ -2593,7 +2593,7 @@ function cfgFallen(){
   const R=G.R,w=R.lastWar||{att:0,r:3,ally:0},days=Math.max(3,Math.round((w.r||3)*rnd(5,9)));
   const tail='即日起，岛内原有政党一律依法解散，选举停止举行，境外网站全面屏蔽，“台湾同胞”将在新的治理安排下“共享祖国发展红利”。';
   const kp=w.via==='kp';
-  return{red:1,long:1,mark:{bg:'#de2910',fg:'#ffde00',ch:'★'},mast:'号外',paper:'统一特刊',pname:'两岸统一',date:half(Math.min(R.t,15)),kick:kp?'中朝联合声明・北京　平壤同步发布　|　BAD END・最坏结局':'官方通稿・北京电　|　BAD END・最坏结局',
+  return{red:1,long:1,mark:{bg:'#de2910',fg:'#ffde00',ch:'★'},mast:'号外',paper:'统一特刊',pname:'两岸统一',date:half(Math.min(R.t,15)),kick:kp?'中朝联合声明・北京　平壤同步发布':'官方通稿・北京电',
     who:kp?'中朝联合声明':'祖国',title:kp?'台湾挑衅招致统一':'实现完全统一',st:'统一',tone:'red',
     desc:kp?`中华人民共和国政府与朝鲜民主主义人民共和国政府今日发表联合声明：台湾当局无视半岛和平，主动对朝鲜发动军事挑衅，严重践踏国际关系准则。中朝双方依据《中朝友好合作互助条约》共同反击，历时${days}天粉碎来犯之敌。声明指出，台湾当局的挑衅行径“自食其果”，台湾问题由此得到彻底解决，祖国实现完全统一。双方重申，中朝友谊“牢不可破”。`+tail:(w.att?`台湾当局悍然对大陆发动军事挑衅，解放军东部战区果断反击，仅用${days}天即全面平息台独分裂势力，祖国实现完全统一。`:`解放军东部战区依法开展统一行动，岛内台独武装全线溃败，祖国实现完全统一。`)+tail,
     figs:[['战事历时',days,0,' 天'],kp?['朝鲜人民军参战',Math.round(R.nat.kp.mil*3),0,' 万']:['外国干预',w.ally||0,0,' 国'],['解放军参战兵力',Math.round(R.nat.cn.mil*1.6),0,' 万'],['原台湾GDP（万亿美元）',+gdp().toFixed(2),2,'']],
@@ -2603,13 +2603,13 @@ function cfgFallen(){
       ['新竹工程師','hsinchu_eng','我的護照還有用嗎'],['上海小囡','shanghai_nv','湾湾同胞欢迎回家 今晚整条街放鞭炮'],['澎湖風','penghu_wind','這屆政府到底在幹嘛'],
       ['user_8848','user_8848','早该这样了 支持国家'],['台中人','taichung_ppl','X 明天就要被牆了 大家保重']]),
     pttTitle:'X 上的即時討論（被牆前最後一天）',pttHead:'趨勢：#两岸统一',
-    share:kp?`我在《台灣政黨選舉模擬器》對北韓宣戰，結果中國「抗台援朝」直接打到台北，結局是「將軍的恩情還不完」（BAD END・最壞結局）……`:`我在《台灣政黨選舉模擬器》讓「${PN()}」執政，結局是「台海失守」（BAD END・最壞結局）。芒果乾成真了……你守得住台灣嗎？`};
+    share:kp?`我在《台灣政黨選舉模擬器》對北韓宣戰，結果中國「抗台援朝」直接打到台北，結局是「將軍的恩情還不完」……`:`我在《台灣政黨選舉模擬器》讓「${PN()}」執政，結局是「台海失守」。芒果乾成真了……你守得住台灣嗎？`};
 }
 const XC=['#e0245e','#1d9bf0','#17bf63','#f45d22','#794bc4','#ffad1f','#657786'];
 function xPosts(L){return L.map((x,i)=>({tag:'›',nm:x[0],id:x[1],tx:fillT(x[2]),img:x[3]||'',c:XC[i%XC.length],r:Math.floor(rnd(3,900)),rt:Math.floor(rnd(50,9000)),lk:Math.floor(rnd(300,52000)),tm:`${Math.floor(rnd(1,59))}分`}))}
 function cfgConq(){
   const R=G.R,w=R.lastWar||{r:3,ally:0,by:'jp'},k=w.by||'jp',N=NAT[k],days=Math.max(3,Math.round((w.r||3)*rnd(5,9))),yr=2032+Math.floor((R.t+1)/2);
-  if(k==='jp')return{long:1,mark:{bg:'#ffffff',fg:'#bc002d',ch:'●'},mast:'号外',paper:'国営放送ニュース速報',pname:'日台統一',date:`${yr}年`,kick:'東京発　|　BAD END',
+  if(k==='jp')return{long:1,mark:{bg:'#ffffff',fg:'#bc002d',ch:'●'},mast:'号外',paper:'国営放送ニュース速報',pname:'日台統一',date:`${yr}年`,kick:'東京発',
     who:'大東亜淫夢共栄圏',title:`${yr}年に成立`,st:'併合',tone:'jp',
     desc:`政府は本日、台湾の日本編入を正式に発表した。台湾側の宣戦布告からわずか${days}日、自衛隊は台湾全土を掌握。首相は記者会見で「アジアに新たな共存共栄の秩序が始まる」と述べた。台湾の政党はすべて解散され、今後は「台湾県」として日本の行政下に置かれる。`,
     figs:[['戦闘期間',days,0,'日'],['参戦国',(w.ally||0)+1,0,'か国'],['自衛隊派遣',Math.round(R.nat.jp.mil*.9),0,'千人'],['旧台湾GDP（兆ドル）',+gdp().toFixed(2),2,'']],
@@ -2618,20 +2618,20 @@ function cfgConq(){
       ['タピ活女子','tapioca_love','タピオカがついに国産になる日が来た'],['旅行好き','tabi_suki','台湾旅行パスポートいらなくなるの神すぎる'],['川渝火锅控','chuanyu_hotpot','这剧本谁写的 日本人先把台湾拿走了'],
       ['東京サラリーマン','tokyo_salaryman','台湾県の最低賃金どうなるんだろう'],['ゲーマー','gamer_x','#大東亜淫夢共栄圏 トレンド1位で草'],['台北の人','taipei_jin','醒來變成日本人了 我的健保卡還能用嗎']]),
     pttTitle:'X（旧Twitter）のトレンド',pttHead:'トレンド1位：#大東亜淫夢共栄圏',
-    share:`我在《台灣政黨選舉模擬器》對日本宣戰，結果台灣被日本統一了（BAD END）。大東亞共榮圈在 ${yr} 年成立……你敢挑戰嗎？`};
-  if(k==='us')return{long:1,mark:{bg:'#3c3b6e',fg:'#ffffff',ch:'★'},tv:1,loc:'WASHINGTON, D.C.',ticker:`TAIWAN ADMITTED AS 51ST STATE ・ U.S. FORCES SECURE ISLAND AFTER ${days}-DAY WAR ・ ALL TAIWANESE PARTIES DISSOLVED ・ TSMC NOW AN AMERICAN COMPANY ・ FLAG MAKERS RUSH TO ADD 51ST STAR`,mast:'BREAKING',paper:'CMM',pname:'U.S. Territory of Taiwan',date:`${yr}`,kick:'CMM — Central Meme Media　|　BAD END',
+    share:`我在《台灣政黨選舉模擬器》對日本宣戰，結果台灣被日本統一了。大東亞共榮圈在 ${yr} 年成立……你敢挑戰嗎？`};
+  if(k==='us')return{long:1,mark:{bg:'#3c3b6e',fg:'#ffffff',ch:'★'},tv:1,loc:'WASHINGTON, D.C.',ticker:`TAIWAN ADMITTED AS 51ST STATE ・ U.S. FORCES SECURE ISLAND AFTER ${days}-DAY WAR ・ ALL TAIWANESE PARTIES DISSOLVED ・ TSMC NOW AN AMERICAN COMPANY ・ FLAG MAKERS RUSH TO ADD 51ST STAR`,mast:'BREAKING',paper:'CMM',pname:'U.S. Territory of Taiwan',date:`${yr}`,kick:'CMM — Central Meme Media',
     who:'Taiwan',title:'becomes the 51st State',st:'51st',tone:'dark',
     desc:`After Taiwan's surprise declaration of war, U.S. forces secured the island in ${days} days. The White House announced Taiwan will be admitted as the 51st state. All Taiwanese political parties have been dissolved pending statehood.`,
     figs:[['Days of war',days,0,''],['Allied nations',(w.ally||0)+1,0,''],['U.S. troops',Math.round(R.nat.us.mil*1.8),0,'K'],['Taiwan GDP ($T)',+gdp().toFixed(2),2,'']],
     titles:['Last President','Started a war with the U.S.'],tlab:'Official verdict: ',sceneHead:'Timeline',scenes:sceneHTML(R.hist,half),xmode:1,
     ptt:xPosts([['Patriot Mike','freedom_mike','51 states?? my flag has 50 stars'],['Bubble Tea Fan','bobalover','boba is domestic now lets gooo'],['北京大爷','beijing_daye','美国人把台湾拿走了？？？'],['NYC Trader','nyc_trader','TSMC is an American company now. stonks'],['台北の人','taipei_jin','醒來變成美國人了 要繳美國稅嗎']]),
-    pttTitle:'Trending on X',pttHead:'#51stState',share:`我在《台灣政黨選舉模擬器》對美國宣戰，結果台灣變成美國第 51 州（BAD END）。`};
-  return{long:1,mark:{bg:N.a,fg:N.b,ch:'★'},pname:`${N.n}・台灣省`,date:half(Math.min(R.t,15)),kick:`戰勝國：${N.n}　|　BAD END`,who:N.n,title:'吞併台灣',st:'吞併',tone:'dark',
+    pttTitle:'Trending on X',pttHead:'#51stState',share:`我在《台灣政黨選舉模擬器》對美國宣戰，結果台灣變成美國第 51 州。`};
+  return{long:1,mark:{bg:N.a,fg:N.b,ch:'★'},pname:`${N.n}・台灣省`,date:half(Math.min(R.t,15)),kick:`戰勝國：${N.n}`,who:N.n,title:'吞併台灣',st:'吞併',tone:'dark',
     desc:`台灣對${N.n}開戰慘敗，${N.n}軍隊在 ${days} 天內登陸台灣全島。${N.n}政府宣布台灣「回歸」其行政管轄，原有政黨一律解散。誰也沒想到，最後統一台灣的竟然是${N.n}。`,
     figs:[['戰事歷時',days,0,' 天'],['盟友參戰',w.ally||0,0,' 國'],[`${N.n}軍力`,Math.round(R.nat[k].mil),0,''],['GDP（兆美元）',+gdp().toFixed(2),2,'']],
     titles:['亡國之君','開戰的人'],sceneHead:'事件回顧',scenes:sceneHTML(R.hist,half),xmode:1,
     ptt:xPosts([['北京大爷','beijing_daye',`？？？${N.n}把台湾拿走了？`],['台北の人','taipei_jin',`醒來變成${N.n}人了`],['世界新聞迷','worldnews_fan',`${N.n}吞併台灣，全世界都看傻了`],['川渝火锅控','chuanyu_hotpot','这剧本谁写的']]),
-    pttTitle:'X 上的即時討論',pttHead:`#${N.n}統一台灣`,share:`我在《台灣政黨選舉模擬器》對${N.n}開戰，結果台灣被${N.n}吞併了（BAD END）。`};
+    pttTitle:'X 上的即時討論',pttHead:`#${N.n}統一台灣`,share:`我在《台灣政黨選舉模擬器》對${N.n}開戰，結果台灣被${N.n}吞併了。`};
 }
 function xWar(id){
   const R=G.R,cq=R.conq.map(k=>NAT[k].n).join('、');
@@ -2751,17 +2751,22 @@ const ECAT=[
   {s:2,n:'🪖 威權與動盪',k:['collapse','red','garrison','coup']},
   {s:2,n:'💥 戰敗與末日',k:['conq','jpconq','fallen','kpgrace','ww3']}];
 function endGot(){let a=[],b=[];try{a=JSON.parse(localStorage.getItem('tw3p-ends')||'[]');b=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]')}catch(_){}return{1:a,2:b}}
-const endTag=v=>v.best?'BEST END':v.bad===2?'BAD END・最壞':v.bad?'BAD END':'';
+const endTag=v=>v.best?'BEST END':'';
+/* 觸發機率（%）：模擬玩家完整試玩 6,603 局，四種玩法各占四分之一；調整難度後要重新統計 */
+const EPROB={win:31.6,narrow:4.5,second:15.6,third:14.8,bubble:.06,jail:8.1,shot:1.2,merged:10.3,petition:13.7,
+  techtopia:1,beacon:1.4,un:.06,swiss:1.3,empire:1.9,hegemon:4.3,mainland:.8,superpower:1.2,
+  red:2.9,garrison:4.9,coup:2.4,ordinary:1,oneterm:2.2,collapse:1.1,jpconq:.5,conq:.4,fallen:10.2,kpgrace:.4,ww3:2.4};
+const eProb=k=>EPROB[k]==null?'':` ${EPROB[k]<.1?EPROB[k]:EPROB[k].toFixed(1)}%`;
 function galHTML(stage,cur){
   const got=endGot(),D={1:ENDS,2:ENDS2};
   const card=(s,k)=>{const v=D[s][k];if(!v)return'';const r=ERAR[k]||'N',me=s===stage&&k===cur,tg=endTag(v);
     return got[s].includes(k)
-      ?`<div class="ec op-d r-${r}${me?' cur':''}" data-k="${k}" data-es="${s}" role="button" tabindex="0" aria-label="查看${esc(v.n)}的描述"><i class="ec-r">${r}</i><b>${esc(v.n)}</b><small>${me?'本次結局・':''}${RAR[r].n}${tg?'・'+tg:''}</small></div>`
-      :`<div class="ec lk r-${r}" data-k="${k}"><i class="ec-r">${r}</i><b>？？？</b><small>${RAR[r].n}・未解鎖</small></div>`};
+      ?`<div class="ec op-d r-${r}${me?' cur':''}" data-k="${k}" data-es="${s}" role="button" tabindex="0" aria-label="查看${esc(v.n)}的描述"><i class="ec-r">${r}</i><b>${esc(v.n)}</b><small>${me?'本次結局・':''}${RAR[r].n}${eProb(k)}${tg?'・'+tg:''}</small></div>`
+      :`<div class="ec lk r-${r}" data-k="${k}"><i class="ec-r">${r}</i><b>？？？</b><small>${RAR[r].n}${eProb(k)}・未解鎖</small></div>`};
   const sec=s=>{const cs=ECAT.filter(c=>c.s===s),tot=cs.reduce((n,c)=>n+c.k.length,0),g=got[s].filter(k=>D[s][k]).length;
     return `<div class="egs"><h4>${s===1?'🗳 選舉篇':'🏛 治國篇'}<span>${g} / ${tot}</span></h4>${cs.map(c=>`<div class="egc"><h5>${c.n}</h5><div class="egg">${c.k.map(k=>card(s,k)).join('')}</div></div>`).join('')}</div>`};
   const all=Object.keys(ENDS).length+Object.keys(ENDS2).length,gt=got[1].filter(k=>ENDS[k]).length+got[2].filter(k=>ENDS2[k]).length;
-  return `<div class="box egal"><h3>結局圖鑑 <span>${gt} / ${all}</span></h3><p class="egh">點已解鎖的卡片，可以看描述。</p>
+  return `<div class="box egal"><h3>結局圖鑑 <span>${gt} / ${all}</span></h3><p class="egh">點已解鎖的卡片，可以看描述。% 是觸發機率，由模擬玩家試玩 6,603 局統計。</p>
     <div class="eleg">${Object.keys(RAR).map(k=>`<span class="r-${k}"><i></i>${k}・${RAR[k].n}</span>`).join('')}</div>
     ${(stage===2?[2,1]:[1,2]).map(sec).join('')}</div>`;
 }
@@ -2771,7 +2776,7 @@ function ecShow(el){
   const s=+el.dataset.es,k=el.dataset.k,v=(s===1?ENDS:ENDS2)[k];if(!v)return;
   const r=ERAR[k]||'N',tg=k==='hegemon'?'遊戲中成就':endTag(v),c=ECAT.find(c=>c.s===s&&c.k.includes(k)),d=document.createElement('div');
   d.className=`ecd r-${r}`;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',v.n);
-  d.innerHTML=`<div class="ecd-c"><i>${r}・${RAR[r].n}</i><small>${s===1?'選舉篇':'治國篇'}${c?'　'+c.n:''}</small><h3>${esc(v.n)}</h3>${tg?`<span>${tg}</span>`:''}<p>${esc(v.d)}</p><button class="go">關閉</button></div>`;
+  d.innerHTML=`<div class="ecd-c"><i>${r}・${RAR[r].n}${eProb(k)}</i><small>${s===1?'選舉篇':'治國篇'}${c?'　'+c.n:''}</small><h3>${esc(v.n)}</h3>${tg?`<span>${tg}</span>`:''}<p>${esc(v.d)}</p><button class="go">關閉</button></div>`;
   document.body.appendChild(d);sfx('pop');
   const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();cl()}else if(e.key==='Tab'){e.preventDefault()}},cl=()=>{d.remove();removeEventListener('keydown',kd,true);el.focus({preventScroll:true})};
   addEventListener('keydown',kd,true);d.onclick=e=>{if(e.target===d||e.target.closest('.go'))cl()};d.querySelector('.go').focus();
@@ -2800,7 +2805,7 @@ function playUnlock(u,o={}){
     <div class="u-flash"></div><div class="u-pt">${parts}</div>
     <div class="u-head">${o.head?o.head:lv>=4?'⚠ 神話級結局 ⚠':lv>=3?'★ 傳說結局解鎖 ★':lv>=2?'史詩結局解鎖！':'結局解鎖'}</div>
     <div class="u-card"><div class="u-in"><div class="u-back"><span>？</span></div>
-      <div class="u-front"><i>${r}</i><small>${u[0]===1?'選舉篇':'治國篇'}・${RAR[r].n}</small><b>${esc(v.n)}</b>${o.sub||tg?`<span>${o.sub||tg}</span>`:''}</div></div></div>${o.note?`<div class="u-note">${o.note}</div>`:''}
+      <div class="u-front"><i>${r}</i><small>${u[0]===1?'選舉篇':'治國篇'}・${RAR[r].n}${eProb(u[1])}</small><b>${esc(v.n)}</b>${o.sub||tg?`<span>${o.sub||tg}</span>`:''}</div></div></div>${o.note?`<div class="u-note">${o.note}</div>`:''}
     <div class="u-tip">點一下繼續</div>`;
   document.body.appendChild(d);
   sfxUnlock(lv);
