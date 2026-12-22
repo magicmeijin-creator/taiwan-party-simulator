@@ -2433,7 +2433,7 @@ addEventListener('keydown',e=>{
 
 /* --- 結局音樂：預設曲目直接播放，玩家也可為每個結局自訂 --- */
 const BGM={a:null,key:null};
-const BGMDEF={mainland:'flag.mp3',fallen:'fallen.mp3',jpconq:'japan.mp3',conq_us:'usa.mp3',fallen_kp:'nk.mp3'};
+const BGMDEF={mainland:'flag.mp3',fallen:'fallen.mp3',red:'fallen.mp3',jpconq:'japan.mp3',conq_us:'usa.mp3',fallen_kp:'nk.mp3'};
 function idbOpen(){return new Promise((res,rej)=>{try{const q=indexedDB.open('tw3p',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}})}
 async function idbGet(k){const d=await idbOpen();return new Promise(r=>{const t=d.transaction('f').objectStore('f').get(k);t.onsuccess=()=>r(t.result||null);t.onerror=()=>r(null)})}
 async function idbPut(k,v){const d=await idbOpen();return new Promise(r=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>r(1);t.onerror=()=>r(0)})}
@@ -2495,7 +2495,7 @@ function synth(name){
     pause(){clearInterval(timer);if(out){out.gain.setValueAtTime(0,ctx.currentTime);out.disconnect();out=null}next=0;o.paused=true}};
   return o;
 }
-const SYNKEY={mainland:'epic',fallen:'red',jpconq:'jp',conq_us:'us',fallen_kp:'nk'};
+const SYNKEY={mainland:'epic',fallen:'red',red:'red',jpconq:'jp',conq_us:'us',fallen_kp:'nk'};
 function bgmStop(){if(BGM.a){BGM.a.pause();BGM.a=null}BGM.key=null;$('#bgmb')?.remove()}
 function bgmTry(src){return new Promise(res=>{const a=new Audio(src);a.loop=true;a.volume=.85;let d=0;const fin=v=>{if(!d){d=1;res(v)}};a.onerror=()=>fin(null);
   a.play().then(()=>fin(a)).catch(e=>{if(e&&e.name==='NotAllowedError'){document.addEventListener('pointerdown',()=>{if(BGM.a===a){a.play().catch(()=>{});bgmBtn()}},{once:true,capture:true});fin(a)}else fin(null)})})}
