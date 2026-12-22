@@ -752,6 +752,13 @@ button:not(:disabled):active{transform:translateY(1px) scale(.975)}
 .cnd-e{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.cnd-e span{background:#5a1218;color:#ffc9c9;border-radius:12px;padding:3px 10px;font-size:13px;font-weight:700}.imp .cnd-w{color:#ffde59;font-weight:900;font-size:16px}.cnd .go{width:100%}
 @media(prefers-reduced-motion:reduce){.cnd li,.ea .nb{animation:none}}
 .u-note{position:relative;z-index:3;color:#ffe9a8;font-weight:900;font-size:17px;text-align:center;padding:0 20px;text-shadow:0 2px 8px #000}
+/* ===== 圖鑑描述 ===== */
+.op-d{cursor:pointer;transition:transform .15s}.op-d:hover{transform:translateY(-2px)}.op-d:focus-visible{outline:3px solid #ffb000;outline-offset:2px}.egh{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.ecd{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:20px}
+.ecd-c{width:min(440px,100%);max-height:86vh;overflow:auto;background:#17181d;color:#f4f4f4;border:2px solid var(--ec,#9aa0a8);border-radius:16px;padding:24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.ecd.r-R{--ec:#4a9cff}.ecd.r-SR{--ec:#b76bff}.ecd.r-SSR{--ec:#ffb000}.ecd.r-UR{--ec:#ff4d6d}
+.ecd-c i{font-style:normal;font-weight:900;color:var(--ec,#c3c7cd);font-size:18px}.ecd-c small{display:block;margin-top:4px;opacity:.75;font-size:13px}.ecd-c h3{margin:12px 0 8px;font-size:28px;font-weight:900;line-height:1.25}.ecd-c span{display:inline-block;border:1px solid var(--ec,#9aa0a8);color:var(--ec,#c3c7cd);border-radius:12px;padding:2px 12px;font-size:13px;font-weight:700}.ecd-c p{margin:14px 0 18px;font-size:16.5px;line-height:1.75;text-align:left}.ecd-c .go{width:100%;min-height:50px;border:0;border-radius:8px;background:#fff;color:#141414;font-weight:900;font-size:17px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.op-d{transition:none}}
 @media(max-width:1180px){.pl{width:236px}.pr{width:370px}.mapw{left:256px;right:390px}.src{right:396px}}
 @media(max-width:900px){
   .stage{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;padding-bottom:0}
@@ -1134,7 +1141,7 @@ const nextEv=()=>{const n=NEXT.find(x=>x[0]>=G.t);return n?`${n[1]}${n[0]>G.t?`�
 function tick(el,to,dur,cb,dec=0,suf=''){const t0=performance.now();const st=n=>{const p=Math.min(1,Math.max(0,(n-t0)/dur)),v=to*(1-(1-p)**3);if(el)el.textContent=(dec?v.toFixed(dec):fmt(v))+suf;if(p<1)requestAnimationFrame(st);else cb&&cb()};requestAnimationFrame(st)}
 function flash(o,cb){
   const f=$('#flash');f.onclick=null;
-  f.innerHTML=`<div class="gw${o.tv?' tv':''}" role="alertdialog" aria-modal="true" aria-label="${esc(o.head)}"><div class="mast"><b>${o.tv?'快訊':'號外'}</b><small>${o.tv?'LIVE・各台聯播':'政黨日報・特刊'}<br>${ds(Math.min(G.t,23))}</small></div><div class="bn"><span>${esc(o.band||'BREAKING NEWS')}</span></div><h2>${esc(o.head)}</h2>${o.sub?`<p>${esc(o.sub)}</p>`:''}${o.nums?`<div class="gwn">${o.nums.map(n=>`<div><b>0${esc(n[2]||'')}</b><span>${esc(n[0])}</span></div>`).join('')}</div>`:''}<button class="go" id="fgo">${esc(o.btn||'繼續')}</button></div>`;
+  f.innerHTML=`<div class="gw${o.tv?' tv':''}" role="alertdialog" aria-modal="true" aria-label="${esc(o.head)}"><div class="mast"><b>${o.tv?'快訊':'號外'}</b><small>${o.tv?'LIVE・各台聯播':'政黨日報・特刊'}<br>${G.phase==='rule'?half(G.R.t):ds(Math.min(G.t,23))}</small></div><div class="bn"><span>${esc(o.band||'BREAKING NEWS')}</span></div><h2>${esc(o.head)}</h2>${o.sub?`<p>${esc(o.sub)}</p>`:''}${o.nums?`<div class="gwn">${o.nums.map(n=>`<div><b>0${esc(n[2]||'')}</b><span>${esc(n[0])}</span></div>`).join('')}</div>`:''}<button class="go" id="fgo">${esc(o.btn||'繼續')}</button></div>`;
   f.hidden=false;
   if(o.nums)setTimeout(()=>[...f.querySelectorAll('.gwn b')].forEach((el,i)=>{const n=o.nums[i];if(!n)return;tick(el,+n[1],RM.matches?1:1200,null,n[3]||0,n[2]||'')}),RM.matches?0:800);
   setTimeout(()=>$('#fgo')?.focus(),60);
@@ -2068,6 +2075,7 @@ function rAdvance(){
   rNewTurn();
   if(R.armsQ){R.armsQ=0;R.queue.unshift({id:'armsrace'})}
   if(R.t===7&&!R.re)R.queue.unshift({id:'reelect'});
+  if(R.t===6&&!R.re)R.queue.unshift({id:'repoll'});
 }
 function rChk(){
   const R=G.R,s=R.st;
@@ -2097,13 +2105,23 @@ function rRun(){
     it=R.queue[0];
   }
   if(!it){if(R.t>=16)return rFinal();rNewTurn();return rRun()}
+  if(it.id==='repoll'){R.queue.shift();save();renderRule();return rePoll()}
   if(it.id==='reelect'){R.queue.shift();save();renderRule();return reelect()}
   const q=RQ[it.id];
   if(q.fl&&!it.fs){it.fs=1;save();renderRule();flash(q.fl(it));return}
   save();renderRule();
 }
+/* 連任得票：民心 39 約一半機率過關，44 以上穩過 */
+const reBase=()=>40+(G.R.st.pop-39)*.8;
+function rePoll(){
+  const s=G.R.st,b=reBase(),v=b>=44?0:b>=40?1:b>36?2:3,sh=clamp(b,18,68);
+  rsay(`連任民調出爐：${LD()}支持率 ${r1(sh)}%`,v>1);save();
+  flash({tv:v>1?1:0,band:'連任民調・距離大選剩半年',head:[`${LD()}連任穩了！`,`${LD()}連任有望，但還不穩`,`${LD()}連任告急！`,`${LD()}恐成一任總統！`][v],
+    sub:['照目前民心，連任不成問題。別在最後半年搞砸。','照目前民心，過關機率過半，但還有翻車的可能。','照目前民心，落選機率過半。把民心拉到 44 以上才算安全。','照目前民心，幾乎一定落選。最後半年請全力顧民生，民心至少要 39 才有一半機會。'][v],
+    nums:[['預估得票',sh,'%',1],['目前民心',Math.round(s.pop),''],['安全門檻',44,'']]},()=>rRun());
+}
 function reelect(){
-  const R=G.R,s=R.st,share=clamp(40+(s.pop-42)*.8+rnd(-4,4),18,68);
+  const R=G.R,s=R.st,share=clamp(reBase()+rnd(-4,4),18,68);
   if(share<40&&R.type==='milit'&&s.mil>=50){R.re=1;R.martial=1;rf({pop:-5,intl:-10},allRel(-8));rsay('總統宣布全國戒嚴，大選無限期延後',1);save();
     return flash({tv:1,band:'快訊・全國戒嚴',head:'大選延後，全國戒嚴！',sub:`連任民調只剩 ${r1(share)}%。${LD()}宣布「國家處於非常時期」，軍隊進駐各投票所。`,nums:[['民調',share,'%',1],['軍力',s.mil,'']]},()=>rRun())}
   if(share<40&&R.type==='comm'){R.re=1;R.martial=1;rf({intl:-10},{cn:10,us:-15,jp:-10});rsay('執政黨宣布一黨專政，取消總統大選',1);save();
@@ -2715,7 +2733,7 @@ function pzMount(){
   if(!on){b?.remove();return}
   if(!b){b=document.createElement('button');b.id='pzb';b.className='pzb';b.setAttribute('aria-label','暫停選單');b.innerHTML='❚❚';b.onclick=pzOpen;document.body.appendChild(b)}
 }
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pz')){pzClose();return}if(!COVER&&['play','rule','end','end2'].includes(G?.phase)&&$('#modal').hidden&&!document.querySelector('.cine'))pzOpen()},true);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pz')){pzClose();return}if(!COVER&&['play','rule','end','end2'].includes(G?.phase)&&$('#modal').hidden&&!document.querySelector('.cine,.ecd'))pzOpen()},true);
 
 /* ---------- 結局圖鑑：分類＋稀有度 ---------- */
 const RAR={N:{n:'普通'},R:{n:'稀有'},SR:{n:'史詩'},SSR:{n:'傳說'},UR:{n:'神話'}};
@@ -2738,15 +2756,28 @@ function galHTML(stage,cur){
   const got=endGot(),D={1:ENDS,2:ENDS2};
   const card=(s,k)=>{const v=D[s][k];if(!v)return'';const r=ERAR[k]||'N',me=s===stage&&k===cur,tg=endTag(v);
     return got[s].includes(k)
-      ?`<div class="ec r-${r}${me?' cur':''}" data-k="${k}"><i class="ec-r">${r}</i><b>${esc(v.n)}</b><small>${me?'本次結局・':''}${RAR[r].n}${tg?'・'+tg:''}</small></div>`
+      ?`<div class="ec op-d r-${r}${me?' cur':''}" data-k="${k}" data-es="${s}" role="button" tabindex="0" aria-label="查看${esc(v.n)}的描述"><i class="ec-r">${r}</i><b>${esc(v.n)}</b><small>${me?'本次結局・':''}${RAR[r].n}${tg?'・'+tg:''}</small></div>`
       :`<div class="ec lk r-${r}" data-k="${k}"><i class="ec-r">${r}</i><b>？？？</b><small>${RAR[r].n}・未解鎖</small></div>`};
   const sec=s=>{const cs=ECAT.filter(c=>c.s===s),tot=cs.reduce((n,c)=>n+c.k.length,0),g=got[s].filter(k=>D[s][k]).length;
     return `<div class="egs"><h4>${s===1?'🗳 選舉篇':'🏛 治國篇'}<span>${g} / ${tot}</span></h4>${cs.map(c=>`<div class="egc"><h5>${c.n}</h5><div class="egg">${c.k.map(k=>card(s,k)).join('')}</div></div>`).join('')}</div>`};
   const all=Object.keys(ENDS).length+Object.keys(ENDS2).length,gt=got[1].filter(k=>ENDS[k]).length+got[2].filter(k=>ENDS2[k]).length;
-  return `<div class="box egal"><h3>結局圖鑑 <span>${gt} / ${all}</span></h3>
+  return `<div class="box egal"><h3>結局圖鑑 <span>${gt} / ${all}</span></h3><p class="egh">點已解鎖的卡片，可以看描述。</p>
     <div class="eleg">${Object.keys(RAR).map(k=>`<span class="r-${k}"><i></i>${k}・${RAR[k].n}</span>`).join('')}</div>
     ${(stage===2?[2,1]:[1,2]).map(sec).join('')}</div>`;
 }
+
+/* 點已解鎖的卡片看描述 */
+function ecShow(el){
+  const s=+el.dataset.es,k=el.dataset.k,v=(s===1?ENDS:ENDS2)[k];if(!v)return;
+  const r=ERAR[k]||'N',tg=k==='hegemon'?'遊戲中成就':endTag(v),c=ECAT.find(c=>c.s===s&&c.k.includes(k)),d=document.createElement('div');
+  d.className=`ecd r-${r}`;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',v.n);
+  d.innerHTML=`<div class="ecd-c"><i>${r}・${RAR[r].n}</i><small>${s===1?'選舉篇':'治國篇'}${c?'　'+c.n:''}</small><h3>${esc(v.n)}</h3>${tg?`<span>${tg}</span>`:''}<p>${esc(v.d)}</p><button class="go">關閉</button></div>`;
+  document.body.appendChild(d);sfx('pop');
+  const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();cl()}else if(e.key==='Tab'){e.preventDefault()}},cl=()=>{d.remove();removeEventListener('keydown',kd,true);el.focus({preventScroll:true})};
+  addEventListener('keydown',kd,true);d.onclick=e=>{if(e.target===d||e.target.closest('.go'))cl()};d.querySelector('.go').focus();
+}
+document.addEventListener('click',e=>{const el=e.target.closest?.('.ec.op-d');if(el)ecShow(el)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('op-d')){e.preventDefault();ecShow(e.target)}});
 
 /* ---------- 解鎖動畫 ---------- */
 let UNLT=null;
