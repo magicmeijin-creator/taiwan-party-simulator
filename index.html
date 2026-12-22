@@ -3213,7 +3213,7 @@ function trial(m){const s=S(),p=clamp((.32+.08*(G.dirty||0)+(s.legal-60)/110)*m,
 {const l0=loadSave,M={void:'jail',detained:'jail',bankrupt:'third'};loadSave=function(){const s=l0();if(s&&M[s.ending])s.ending=M[s.ending];return s}}
 
 /* ---------- 東亞霸主：遊戲中成就，不結算 ---------- */
-const HGB={hi:2.6,us:2.2,cn:7};
+const HGB={hi:2.6,us:2.2,cn:8.2};
 const hegeSize=()=>ALLN.reduce((t,k)=>t+(G.R.nat[k]?.own?(NAT[k].sz||1):0),0);
 const hegeOK=()=>{const R=G.R;return !R.hege&&!R.war&&R.conq.length>=3&&hegeSize()>=1};
 function hegeGet(cb){
