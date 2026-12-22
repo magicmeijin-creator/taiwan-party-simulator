@@ -692,13 +692,14 @@ button:not(:disabled):active{transform:translateY(1px) scale(.975)}
   body.haspz .top .in>:nth-child(2){flex:1 0 calc(100% - 184px);min-width:0;margin-right:124px}
 }
 
-/* ===== 北韓戰爭結局：國界內的白光 ===== */
+/* ===== 北韓戰爭結局：過曝白光剪影 ===== */
 .ea .ngl{pointer-events:none}
-.ngl-b{fill:#86abd9;filter:drop-shadow(0 0 3px #fff)}
-.ngl-h{animation:nglh 1.4s ease-in-out infinite alternate}
-.ngl-o{fill:none;stroke:#1b1d22;stroke-width:2.2;stroke-linejoin:round}
-@keyframes nglh{from{transform:scale(.55);opacity:.85}to{transform:scale(1.25);opacity:1}}
-@media(prefers-reduced-motion:reduce){.ngl-h{animation:none;transform:scale(1.5)}}
+.ngl path{stroke-linejoin:round}
+.ngl-a{fill:#ffb52e;stroke:#ffb52e;stroke-width:3;filter:drop-shadow(0 0 5px #ff9d1a) drop-shadow(0 0 11px #ff8a00)}
+.ngl-h{fill:#ffe9a8;stroke:#ffe08a;stroke-width:3;filter:drop-shadow(0 0 5px #ffd257) drop-shadow(0 0 9px #ffb020);animation:nglh 1.3s ease-in-out infinite alternate}
+.ngl-w{fill:#fff;stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1.5px #fff)}
+@keyframes nglh{from{opacity:.25}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ngl-h{animation:none}}
 /* ===== 地圖縮放 ===== */
 .eaend{position:relative}
 .mapw svg,.eaend svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}
@@ -2249,9 +2250,8 @@ function eaSVG(o={}){
   let s=`<svg class="ea" viewBox="0 0 900 935" preserveAspectRatio="xMidYMid meet" role="group" aria-label="東亞局勢地圖"><defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="${G.party.color}"/><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(0,0,0,.35)" stroke-width="4"/></pattern></defs><path class="bgc" d="${EA._bg}${EA.mn.d}"/>`;
   for(const k of['cn','ru','jp','kr','kp','vn','ph'])s+=`<path class="ctry${o.click?' ck':''}${R&&R.sel===k?' sel':''}" data-n="${k}" d="${EA[k].d}" fill="${fillN(k)}"${o.click?` tabindex="0" role="button" aria-label="${NAT[k].n}"`:''}/>`;
   s+=`<path class="ctry${uni?'':' twn'}" d="${EA.tw.d}" fill="${uni?ucol:G.party.color}"/>`;
-  if(o.glow){const d=EA[o.glow].d,[gx,gy]=ELP[o.glow]; // 白光全部裁切在國界內，只留一圈很細的邊光
-    s+=`<g class="ngl" aria-hidden="true"><defs><clipPath id="nglc"><path d="${d}"/></clipPath><radialGradient id="nglg"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-    <path class="ngl-b" d="${d}"/><g clip-path="url(#nglc)"><g transform="translate(${gx} ${gy})"><circle class="ngl-h" r="95" fill="url(#nglg)"/></g></g><path class="ngl-o" d="${d}"/></g>`}
+  if(o.glow){const d=EA[o.glow].d; // 過曝白光剪影：純白本體＋貼著國界的暖金光暈
+    s+=`<g class="ngl" aria-hidden="true"><path class="ngl-a" d="${d}"/><path class="ngl-h" d="${d}"/><path class="ngl-w" d="${d}"/></g>`}
   s+=`<g class="${o.click?'ck':''}" data-n="us"${o.click?' tabindex="0" role="button" aria-label="美國"':''}><rect class="uscard${R&&R.sel==='us'?' sel':''}" x="770" y="572" width="118" height="64" rx="8" fill="${fillN('us')}"/><text x="829" y="598" text-anchor="middle" class="el">美國 →</text><text x="829" y="620" text-anchor="middle" class="es">${R?`軍力 ${Math.round(R.nat.us.mil)}`:'太平洋彼岸'}</text></g>`;
   for(const k of['cn','ru','jp','kr','kp','vn','ph']){const [x,y]=ELP[k];s+=`<text x="${x}" y="${y}" text-anchor="middle" class="el">${NAT[k].n}${R?.nat[k].own?'（佔領）':''}</text>${R?`<text x="${x}" y="${y+18}" text-anchor="middle" class="es">軍力 ${Math.round(R.nat[k].mil)}</text>`:''}`}
   s+=`<text x="${ELP.tw[0]}" y="${ELP.tw[1]}" class="el">${uni?({cn:'中国台湾',jp:'日本国 台湾県',us:'U.S. Taiwan'}[uni]||NAT[uni].n+'屬台灣'):'台灣'}</text>${R&&!uni?`<text x="${ELP.tw[0]}" y="${ELP.tw[1]+18}" class="es">軍力 ${Math.round(R.st.mil)}</text>`:''}`;
