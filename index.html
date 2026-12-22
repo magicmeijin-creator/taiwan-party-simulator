@@ -2473,21 +2473,7 @@ function SQ(v,str,vol=1,t0=0){const ev=[];let t=t0;for(const tok of str.trim().s
 const rep=(s,n)=>Array(n).fill(s).join(' ');
 function chordEv(v,chs,beats,vol){const ev=[];chs.forEach((c,i)=>c.forEach(m=>ev.push({v,m,t:i*beats,d:beats,vol})));return ev}
 const THEMES={
-  red:()=>({bpm:100,len:32,ev:[...SQ('brass','60:1 64:.5 67:.5 72:2 71:1 69:1 67:2 64:1 67:1 69:1 72:1 71:2 -:2 69:1 72:.5 74:.5 76:2 74:1 72:1 69:2 67:1 64:1 65:1 67:1 60:2 -:2'),
-    ...SQ('bass','48:2 48:2 53:2 55:2 48:2 48:2 55:2 55:2 53:2 53:2 48:2 48:2 53:2 55:2 48:2 48:2',.9),...SQ('k',rep('x:2',16),.8),...SQ('s',rep('x:2',16),.5,1),...SQ('s',rep('x:.25',8),.35,30)]}),
-  jp:()=>({bpm:72,len:32,ev:[...SQ('koto','76:1 77:1 76:1 72:1 71:2 69:2 71:1 72:1 71:1 69:1 65:2 64:2 64:1 65:1 69:1 71:1 72:2 76:2 77:1 76:1 72:1 71:1 69:4'),
-    ...SQ('koto','52:4 52:4 57:4 52:4 53:4 52:4 57:4 52:4',.6),...SQ('k',rep('x:4',8),1),...SQ('k',rep('x:4',8),.5,3.5)]}),
-  us:()=>({bpm:116,len:32,ev:[...SQ('brass','65:1 69:1 72:1.5 72:.5 74:1 72:1 69:2 70:1 74:1 77:1.5 77:.5 76:1 74:1 72:2 72:1 74:.5 76:.5 77:1 72:1 69:1 72:1 65:2 67:1 69:1 70:1 72:1 74:1 76:1 77:2'),
-    ...SQ('bass','41:2 48:2 41:2 48:2 46:2 41:2 48:2 48:2 41:2 46:2 41:2 48:2 46:2 48:2 41:2 41:2',.9),...SQ('k',rep('x:1',32),.6),...SQ('s',rep('x:1',32),.35,.5),
-    ...SQ('boom','x:16 x:16',1),...SQ('eagle','x:2',.8,29)]}),
-  good:()=>{const C=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];return{bpm:126,len:16,ev:[...C.flatMap((c,i)=>SQ('pluck',rep(c.map(m=>m+':.5').join(' '),2),.8,i*4)),
-    ...SQ('bass','48:4 45:4 41:4 43:4',.9),...SQ('k',rep('x:1',16),.45)]}},
   calm:()=>({bpm:76,len:16,ev:[...SQ('pluck','67:1 72:1 76:2 74:1 72:1 69:2 65:1 69:1 72:2 71:1 69:1 67:2',.7),...chordEv('pad',[[48,55,60,64],[45,52,57,60],[41,53,57,60],[43,50,55,59]],4,.6),...SQ('bass','36:4 33:4 41:4 43:4',.6)]}),
-  nk:()=>({bpm:128,len:16,ev:[...SQ('brass','69:.5 72:.5 74:1 76:.5 74:.5 72:1 69:.5 67:.5 69:2 -:1 72:.5 74:.5 76:1 79:.5 76:.5 74:1 72:.5 74:.5 69:2 -:1',.8),
-    ...SQ('bass',rep('45:.5 57:.5',8)+' '+rep('43:.5 55:.5',8),.8),...SQ('k',rep('x:1',16),.9),...SQ('s',rep('x:2',8),.45,1),...SQ('s',rep('x:.25',8),.3,14)]}),
-  epic:()=>({bpm:84,len:32,ev:[...chordEv('pad',[[48,55,60,63],[44,51,56,60],[51,55,58,63],[46,53,58,62],[48,55,60,63],[44,51,56,60],[46,53,58,62],[43,50,55,59]],4,.8),
-    ...SQ('brass','72:3 70:.5 68:.5 67:4 68:3 70:.5 72:.5 75:4 77:3 75:.5 74:.5 72:4 74:2 75:1 74:1 71:4',.9),
-    ...SQ('bass','36:4 32:4 39:4 34:4 36:4 32:4 34:4 31:4',1),...SQ('boom',rep('x:8',4),.7),...SQ('k',rep('x:1',32),.55),...SQ('s',rep('x:.25',16),.3,28)]}),
   bad:()=>({bpm:70,len:16,ev:[...chordEv('pad',[[57,60,64],[53,57,60],[50,53,57],[52,56,59]],4,.5),...SQ('pluck','69:2 67:1 64:1 65:4 62:2 64:1 65:1 64:4',.7),...SQ('bass','45:4 41:4 38:4 40:4',.8)]})
 };
 let NOISE=null;const noise=ctx=>{if(!NOISE){NOISE=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NOISE};
@@ -2520,21 +2506,21 @@ function synth(name){
     pause(){clearInterval(timer);if(out){out.gain.setValueAtTime(0,ctx.currentTime);out.disconnect();out=null}next=0;o.paused=true}};
   return o;
 }
-const SYNKEY={mainland:'epic',fallen:'red',red:'red',jpconq:'jp',conq_us:'us',fallen_kp:'nk'};
 function bgmStop(){if(BGM.a){BGM.a.pause();BGM.a=null}BGM.key=null;$('#bgmb')?.remove()}
 function bgmTry(src){return new Promise(res=>{const a=new Audio(src);a.loop=true;a.volume=.85;let d=0;const fin=v=>{if(!d){d=1;res(v)}};a.onerror=()=>fin(null);
   a.play().then(()=>fin(a)).catch(e=>{if(e&&e.name==='NotAllowedError'){document.addEventListener('pointerdown',()=>{if(BGM.a===a){a.play().catch(()=>{});bgmBtn()}},{once:true,capture:true});fin(a)}else fin(null)})})}
 async function bgmFor(key,mood){
-  if(BGM.key===key&&BGM.a){bgmBtn();return}
-  bgmStop();BGM.key=key;const tok=key;let a=null,f=null;
-  // 1. 玩家自訂 → 2. 本機預設音樂檔 → 3. 內建合成配樂（一定能直接播）
-  const syn=synth(SYNKEY[key]||(THEMES[mood]?mood:'bad'));if(syn)syn.play();BGM.a=syn;bgmBtn();
+  if(BGM.key===key){if(BGM.a)bgmBtn();return}
+  bgmStop();BGM.key=key;const tok=BGM.tok={};let a=null,f=null;
+  const def=BGMDEF[key]||(mood==='good'?'good.mp3':null); // 好結局統一用同一首
+  // 1. 玩家自訂 → 2. 專屬音樂檔；沒有專屬歌曲的結局才用內建配樂
+  const syn=def?null:synth(THEMES[mood]?mood:'bad');if(syn){syn.play();BGM.a=syn;bgmBtn()}
   try{f=await idbGet('m_'+key)}catch(_){}
   if(f)a=await bgmTry(URL.createObjectURL(f));
-  const def=BGMDEF[key]||(mood==='good'?'good.mp3':null); // 好結局統一用同一首
   if(!a&&def)a=await bgmTry(def);
-  if(BGM.key!==tok){a&&a.pause();return}
-  if(a){syn&&syn.pause();BGM.a=a;bgmBtn()}
+  if(BGM.tok!==tok||BGM.key!==key){a&&a.pause();return}
+  if(a){syn&&syn.pause();BGM.a=a}
+  bgmBtn();
 }
 function bgmBtn(){
   $('#bgmb')?.remove();const box=document.createElement('div');box.id='bgmb';box.className='bgmb';
