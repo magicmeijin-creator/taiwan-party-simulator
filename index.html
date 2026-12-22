@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台灣政黨選舉模擬器</title>
-<meta name="description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，28 種結局，免費線上玩。">
+<meta name="description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，27 種結局，免費線上玩。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="台灣政黨選舉模擬器">
 <meta property="og:title" content="台灣政黨選舉模擬器">
-<meta property="og:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，28 種結局，免費線上玩。">
+<meta property="og:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，27 種結局，免費線上玩。">
 <meta property="og:url" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/">
 <meta property="og:image" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/og.png">
 <meta property="og:image:width" content="1200">
@@ -16,9 +16,9 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="台灣政黨選舉模擬器">
-<meta name="twitter:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，28 種結局，免費線上玩。">
+<meta name="twitter:description" content="藍綠之外，換你組黨。從地方選舉打到總統府，從台灣打到……銀河？政治諷刺選擇型遊戲，27 種結局，免費線上玩。">
 <meta name="twitter:image" content="https://magicmeijin-creator.github.io/taiwan-party-simulator/og.png">
-<meta name="claude:search" content="台灣政黨選舉模擬器是一款台灣政治諷刺的選擇型遊戲：玩家在藍綠兩大黨之外創立新政黨，自選黨名、顏色與黨徽（預設圖案、上傳圖片或手繪）。主畫面是真實縣市邊界的台灣勢力地圖，從 2028 到 2031 年每兩個月跳出一道問題，共 24 題，例如被對手指控時要帶風向、澄清還是道歉，每個選擇都會即時改變支持度。途中有 2030 地方選舉逐縣市開票，最後挑戰 2032 總統大選，走向當選、敗選、入獄、遇刺等結局；當選後進入治國篇，共 28 種結局。">
+<meta name="claude:search" content="台灣政黨選舉模擬器是一款台灣政治諷刺的選擇型遊戲：玩家在藍綠兩大黨之外創立新政黨，自選黨名、顏色與黨徽（預設圖案、上傳圖片或手繪）。主畫面是真實縣市邊界的台灣勢力地圖，從 2028 到 2031 年每兩個月跳出一道問題，共 24 題，例如被對手指控時要帶風向、澄清還是道歉，每個選擇都會即時改變支持度。途中有 2030 地方選舉逐縣市開票，最後挑戰 2032 總統大選，走向當選、敗選、入獄、遇刺等結局；當選後進入治國篇，共 27 種結局。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -824,7 +824,6 @@ const ENDS={
   narrow:{st:'當選',tone:'win',n:'驚險當選',g:1,d:'差距不到 1.5 個百分點，對手連夜聲請驗票。但結果沒有改變：你贏了。'},
   second:{st:'落選',tone:'paper',n:'惜敗',d:'你打破了兩黨壟斷的神話，卻差了臨門一腳。支持者在競選總部外久久不散。'},
   third:{st:'落選',tone:'paper',n:'第三勢力夢碎',d:'藍綠夾殺之下，你的選票被「棄保」效應吸乾。第三勢力，又一次止步。'},
-  bubble:{st:'泡沫',tone:'paper',n:'泡沫化',d:'得票率不到 5%，媒體開始用「曇花一現」形容你的政黨。'},
   jail:{st:'入獄',tone:'dark',n:'鋃鐺入獄',d:'黑錢、買票罪證確鑿，主席被判重刑定讞。黨部的招牌，在一個雨天被拆了下來。'},
   shot:{st:'遇刺',tone:'bw',n:'遇刺身亡',d:'掃街途中的槍聲終結了一切。社會震驚，但政黨失去了唯一的核心。'},
   merged:{st:'併黨',tone:'paper',n:'被併黨',d:'你接受了合併。第三勢力成為大黨的一個派系，從此不再有自己的顏色。'},
@@ -1388,7 +1387,7 @@ function special(it){
       const sorted=[...rs].sort((a,b)=>b.v-a.v),rank=sorted.findIndex(x=>x.k==='me')+1,margin=sorted[0].v-sorted[1].v;
       G.final={share:r.me,rank,margin,pres};
       $('#after').innerHTML=`<div class="mres">${mapSVG({res:pres,mini:1})}<div><h3>各縣市得票最高</h3>${govLegend(pres)}</div></div>`;
-      const id=rank===1?(G.bought&&chance(.5)?'jail':margin<1.5?'narrow':'win'):rank===2?'second':r.me>=5?'third':'bubble';
+      const id=rank===1?(G.bought&&chance(.5)?'jail':margin<1.5?'narrow':'win'):rank===2?'second':'third';
       if(rank===1&&id!=='jail')bgmFor('e1_'+id,'good'); // 開票確定當選就開始播，接續到結局
       const b=$('#okb');b.disabled=false;b.textContent='看結局';b.onclick=()=>end(id);
     });return;
@@ -2738,12 +2737,9 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pz')){pzClose()
 /* ---------- 結局圖鑑：分類＋稀有度 ---------- */
 const RAR={N:{n:'普通'},R:{n:'稀有'},SR:{n:'史詩'},SSR:{n:'傳說'},UR:{n:'神話'}};
 const RLV={N:0,R:1,SR:2,SSR:3,UR:4},FD=[.35,.55,.9,1.5,2.4];
-const ERAR={win:'SR',narrow:'SR',second:'N',third:'N',bubble:'N',jail:'R',shot:'SR',merged:'N',petition:'N',
-  techtopia:'SSR',beacon:'SR',un:'SSR',swiss:'SR',empire:'SR',hegemon:'SSR',mainland:'UR',superpower:'SSR',
-  red:'R',garrison:'R',coup:'SR',ordinary:'N',oneterm:'N',collapse:'R',jpconq:'SR',conq:'R',fallen:'SSR',kpgrace:'SSR',ww3:'SSR'};
 const ECAT=[
   {s:1,n:'🏆 選舉勝利',k:['narrow','win']},
-  {s:1,n:'📉 選舉落敗',k:['second','third','bubble','petition','merged']},
+  {s:1,n:'📉 選舉落敗',k:['second','third','petition','merged']},
   {s:1,n:'⚖ 司法與意外',k:['jail','shot']},
   {s:2,n:'🌏 光明治國',k:['swiss','beacon','empire','un','techtopia']},
   {s:2,n:'⚔ 霸權之路',k:['hegemon','superpower','mainland']},
@@ -2753,9 +2749,12 @@ const ECAT=[
 function endGot(){let a=[],b=[];try{a=JSON.parse(localStorage.getItem('tw3p-ends')||'[]');b=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]')}catch(_){}return{1:a,2:b}}
 const endTag=v=>v.best?'BEST END':'';
 /* 觸發機率（%）：模擬玩家完整試玩 6,603 局，四種玩法各占四分之一；調整難度後要重新統計 */
-const EPROB={win:31.6,narrow:4.5,second:15.6,third:14.8,bubble:.06,jail:8.1,shot:1.2,merged:10.3,petition:13.7,
+const EPROB={win:31.6,narrow:4.5,second:15.6,third:14.8,jail:8.1,shot:1.2,merged:10.3,petition:13.7,
   techtopia:1,beacon:1.4,un:.06,swiss:1.3,empire:1.9,hegemon:4.3,mainland:.8,superpower:1.2,
   red:2.9,garrison:4.9,coup:2.4,ordinary:1,oneterm:2.2,collapse:1.1,jpconq:.5,conq:.4,fallen:10.2,kpgrace:.4,ww3:2.4};
+/* 稀有度由觸發機率決定；40K 是唯一的 BEST END，固定為神話 */
+const RRNG={N:'10% 以上',R:'2.5～10%',SR:'1～2.5%',SSR:'不到 1%',UR:'不到 0.1%'};
+const ERAR=Object.fromEntries(Object.entries(EPROB).map(([k,p])=>[k,k==='mainland'||p<.1?'UR':p<1?'SSR':p<2.5?'SR':p<10?'R':'N']));
 const eProb=k=>EPROB[k]==null?'':` ${EPROB[k]<.1?EPROB[k]:EPROB[k].toFixed(1)}%`;
 function galHTML(stage,cur){
   const got=endGot(),D={1:ENDS,2:ENDS2};
@@ -2767,7 +2766,7 @@ function galHTML(stage,cur){
     return `<div class="egs"><h4>${s===1?'🗳 選舉篇':'🏛 治國篇'}<span>${g} / ${tot}</span></h4>${cs.map(c=>`<div class="egc"><h5>${c.n}</h5><div class="egg">${c.k.map(k=>card(s,k)).join('')}</div></div>`).join('')}</div>`};
   const all=Object.keys(ENDS).length+Object.keys(ENDS2).length,gt=got[1].filter(k=>ENDS[k]).length+got[2].filter(k=>ENDS2[k]).length;
   return `<div class="box egal"><h3>結局圖鑑 <span>${gt} / ${all}</span></h3><p class="egh">點已解鎖的卡片，可以看描述。% 是觸發機率，由模擬玩家試玩 6,603 局統計。</p>
-    <div class="eleg">${Object.keys(RAR).map(k=>`<span class="r-${k}"><i></i>${k}・${RAR[k].n}</span>`).join('')}</div>
+    <div class="eleg">${Object.keys(RAR).map(k=>`<span class="r-${k}"><i></i>${k}・${RAR[k].n} ${RRNG[k]}</span>`).join('')}</div>
     ${(stage===2?[2,1]:[1,2]).map(sec).join('')}</div>`;
 }
 
@@ -2796,7 +2795,7 @@ function unlockArm(){
 }
 function playUnlock(u,o={}){
   const v=(u[0]===1?ENDS:ENDS2)[u[1]];if(!v)return;
-  const r=ERAR[u[1]]||'N',lv=RLV[r],fd=FD[lv],tg=endTag(v);
+  const r=ERAR[u[1]]||'N',lv=Math.max(RLV[r],o.lv||0),fd=FD[lv],tg=endTag(v);
   const np=[0,10,26,44,80][lv];
   const parts=Array.from({length:np},()=>`<em style="--a:${rnd(0,360).toFixed(0)}deg;--d:${rnd(110,lv>=3?520:300).toFixed(0)}px;--t:${rnd(.7,1.5).toFixed(2)}s;--dl:${(fd+rnd(0,.2)).toFixed(2)}s;--s:${rnd(4,lv>=3?11:8).toFixed(0)}px"></em>`).join('');
   const d=document.createElement('div');d.className=`eul r-${r} u-${r}`;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','結局解鎖：'+v.n);
@@ -3215,7 +3214,7 @@ function trial(m){const s=S(),p=clamp((.32+.08*(G.dirty||0)+(s.legal-60)/110)*m,
   if((G.lcl||0)>=2&&n>=5&&s.heat>=50&&gap('sht',3)&&chance(Math.min(.65,.08*n)))return{id:'shot'};
   return r0()}}
 /* 刪掉的結局：舊存檔換成最接近的結局 */
-{const l0=loadSave,M={void:'jail',detained:'jail',bankrupt:'third'};loadSave=function(){const s=l0();if(s&&M[s.ending])s.ending=M[s.ending];return s}}
+{const l0=loadSave,M={void:'jail',detained:'jail',bankrupt:'third',bubble:'third'};loadSave=function(){const s=l0();if(s&&M[s.ending])s.ending=M[s.ending];return s}}
 
 /* ---------- 東亞霸主：遊戲中成就，不結算 ---------- */
 const HGB={hi:2.6,us:2.2,cn:8.2};
@@ -3225,7 +3224,7 @@ function hegeGet(cb){
   const R=G.R;R.hege=1;rf({pop:16,mil:10,eco:6,debt:-15});rsay('台灣登上東亞霸主之位，各國重新評估對台戰略',1);R.hist.push({t:R.t,k:'成就',c:'東亞霸主',d:0});
   try{const e=JSON.parse(localStorage.getItem('tw3p-ends2')||'[]');if(!e.includes('hegemon')){e.push('hegemon');localStorage.setItem('tw3p-ends2',JSON.stringify(e))}}catch(_){}
   save();renderRule();bgmFor('hegemon','good');
-  playUnlock([2,'hegemon'],{head:'👑 成就解鎖 👑',sub:'遊戲繼續',note:'偷襲珍珠港、攻打美國、反攻大陸的勝算大幅提升，各國不敢再替他們出兵',cb:()=>{bgmStop();cb()}});
+  playUnlock([2,'hegemon'],{lv:3,head:'👑 成就解鎖 👑',sub:'遊戲繼續',note:'偷襲珍珠港、攻打美國、反攻大陸的勝算大幅提升，各國不敢再替他們出兵',cb:()=>{bgmStop();cb()}});
 }
 {const r0=rRun;rRun=function(){if(G.phase==='rule'){natFix();if(hegeOK()&&!rChk())return hegeGet(rRun)}return r0()}}
 
