@@ -701,10 +701,9 @@ button:not(:disabled):active{transform:translateY(1px) scale(.975)}
 @keyframes nglh{from{opacity:.25}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.ngl-h{animation:none}}
 /* ===== 地圖縮放 ===== */
-.eaend{position:relative}
-.mapw svg,.eaend svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.mapw.zoomed svg,.eaend.zoomed svg{touch-action:none;cursor:grab}
-.mapw.drag svg,.mapw.drag svg *,.eaend.drag svg{cursor:grabbing!important}
+.mapw svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.mapw.zoomed svg{touch-action:none;cursor:grab}
+.mapw.drag svg,.mapw.drag svg *{cursor:grabbing!important}
 .mzb{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.25);background:var(--card)}
 .mzb button{width:40px;height:40px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:19px;font-weight:900;padding:0}
 .mzb button:last-child{border-bottom:0}.mzb button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -2851,8 +2850,8 @@ queueMicrotask(musMount);
 
 /* ---------- 地圖縮放：滾輪／雙指／按鈕，放大後可拖曳 ---------- */
 const MZ={},MZMAX=8; // 依地圖種類記住縮放，重繪後保留
-const mzBox=el=>el?.closest?.('.mapw,.eaend'),mzSvg=b=>b?.querySelector('svg.tw,svg.ea');
-const mzKey=b=>(b.classList.contains('eaend')?'end':'play')+(b.querySelector('svg.tw')?'tw':'ea');
+const mzBox=el=>el?.closest?.('.mapw'),mzSvg=b=>b?.querySelector('svg.tw,svg.ea');
+const mzKey=b=>b.querySelector('svg.tw')?'tw':'ea';
 function mzApply(b,anim){
   const v=mzSvg(b);if(!v)return;if(!v._vb)v._vb=v.getAttribute('viewBox').split(/\s+/).map(Number);
   const [X,Y,W,H]=v._vb,z=MZ[mzKey(b)]||(MZ[mzKey(b)]={s:1,x:0,y:0});
@@ -2872,7 +2871,7 @@ function mzZoom(b,f,cx,cy,anim){
 }
 function mzPan(b,dx,dy){const v=mzSvg(b),m=v&&v.getScreenCTM();if(!m)return;const z=MZ[mzKey(b)];z.x-=dx/m.a;z.y-=dy/m.d;mzApply(b)}
 function mzMount(){
-  document.querySelectorAll('.mapw,.eaend').forEach(b=>{
+  document.querySelectorAll('.mapw').forEach(b=>{
     if(!mzSvg(b))return;
     if(!b.querySelector('.mzb')){const d=document.createElement('div');d.className='mzb';d.setAttribute('role','group');d.setAttribute('aria-label','地圖縮放');
       d.innerHTML='<button data-z="in" aria-label="放大地圖" title="放大">＋</button><button data-z="out" aria-label="縮小地圖" title="縮小">－</button><button data-z="0" aria-label="還原地圖大小" title="還原">⟲</button>';
@@ -2882,7 +2881,6 @@ function mzMount(){
 }
 document.addEventListener('wheel',e=>{
   const b=mzBox(e.target);if(!b||!mzSvg(b))return;const z=MZ[mzKey(b)];if(!z)return;
-  if(b.classList.contains('eaend')&&!e.ctrlKey)return;          // 結局頁很長：滾輪留給捲動，用按鈕或 Ctrl＋滾輪
   if(e.deltaY>0&&z.s<=1.001&&!e.ctrlKey)return;                 // 已是原始大小：照常捲動頁面
   e.preventDefault();mzZoom(b,Math.exp(-clamp(e.deltaY*(e.deltaMode===1?30:1),-160,160)*.0025),e.clientX,e.clientY);
 },{passive:false});
