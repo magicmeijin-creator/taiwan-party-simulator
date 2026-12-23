@@ -31,4 +31,4 @@
 
 ## 匿名統計
 
-公開網頁使用 [GoatCounter](https://www.goatcounter.com/) 計算開啟次數、開局次數與結局次數；不使用 cookie，也不會傳送黨名或任何玩家輸入的內容。
+公開網頁使用 [GoatCounter](https://www.goatcounter.com/) 計算開啟次數、開局次數與結局次數；不使用 cookie，也不會傳送黨名或任何玩家輸入的內容。結算畫面的「全球玩家結局排行榜」會讀取這些公開的次數；讀不到時不顯示。
