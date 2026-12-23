@@ -3243,7 +3243,7 @@ function hegeGet(cb){
 {const r0=rRun;rRun=function(){if(G.phase==='rule'){natFix();if(hegeOK()&&!rChk())return hegeGet(rRun)}return r0()}}
 
 /* ---------- 匿名遊玩統計（GoatCounter）：不用 cookie、不送黨名或任何玩家輸入 ---------- */
-let GC_CODE=''; // GoatCounter 網站代碼；留空＝完全不統計
+let GC_CODE='meijun'; // GoatCounter 網站代碼；留空＝完全不統計
 let gcOn=()=>!!GC_CODE&&/\.github\.io$/.test(location.hostname)&&!navigator.webdriver;
 function gcHit(p,t,ev){
   if(!gcOn())return;
