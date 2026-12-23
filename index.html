@@ -843,6 +843,15 @@ body.mapfs{overflow:hidden}
 .ea .isl.sel .hit{fill:rgba(255,170,30,.22);stroke:#ff9a1f;stroke-width:1.5;stroke-dasharray:none}
 @media(prefers-reduced-motion:reduce){.slx path{animation:none!important}}
 @media(max-width:900px){body:not(.mapfs) .mapw:has(svg.tw) .mfb{top:auto;bottom:10px}}
+/* ===== 手機治國篇：上方政黨區塊縮小（黨名一行、數據一行） ===== */
+@media(max-width:600px){
+body .stage.rule>.top .in{padding:6px 12px 6px;gap:6px 6px}
+.stage.rule>.top .emb{width:34px;height:34px;flex:none}
+body .stage.rule>.top .in>.pn{flex:1 0 calc(100% - 180px);margin-right:130px;min-width:0}
+.stage.rule>.top .pn b{font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stage.rule>.top .pn span{display:block;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage.rule>.top .hd{flex:1 1 auto;padding-left:6px;line-height:1.15;white-space:nowrap}.stage.rule>.top .pn+.hd{padding-left:0;border-left:0}
+.stage.rule>.top .hd small{font-size:11px}.stage.rule>.top .hd b{font-size:min(13px,3.4vw)}html[lang^=ja] .stage.rule>.top .hd b{font-size:min(11.5px,3.05vw)}.stage.rule>.top .prog{height:3px}
+}
 /* --- 40K 過場（重製版） --- */
 body.c4on .top{visibility:hidden}
 body.c4on{overflow:hidden}
