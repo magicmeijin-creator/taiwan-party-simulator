@@ -3245,11 +3245,14 @@ function hegeGet(cb){
 /* ---------- 匿名遊玩統計（GoatCounter）：不用 cookie、不送黨名或任何玩家輸入 ---------- */
 let GC_CODE='meijun'; // GoatCounter 網站代碼；留空＝完全不統計
 let gcOn=()=>!!GC_CODE&&/\.github\.io$/.test(location.hostname)&&!navigator.webdriver;
+/* 宣傳來源標記：網址加 ?ref=threads1（只收英數、-、_，最多 30 字） */
+const GC_REF=(new URLSearchParams(location.search).get('ref')||'').replace(/[^\w-]/g,'').slice(0,30);
 function gcHit(p,t,ev){
   if(!gcOn())return;
   try{
     const q=new URLSearchParams({p,t,s:screen.width,rnd:Math.random().toString(36).slice(2,7)});
-    if(ev){q.set('e','true');q.set('ns','true')}else if(document.referrer)q.set('r',document.referrer);
+    if(ev){q.set('e','true');q.set('ns','true')}
+    const r=GC_REF||(ev?'':document.referrer);if(r)q.set('r',r);
     const u=`https://${GC_CODE}.goatcounter.com/count?${q}`;
     if(!navigator.sendBeacon?.(u))new Image().src=u;
   }catch(_){}
